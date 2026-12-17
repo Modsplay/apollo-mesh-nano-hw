@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "filename": "apollo-mesh-nano.kicad_pro",
+    "version": 1
+  },
+  "sheets": [
+    [
+      "2bc2d539-510f-55c9-b5b9-d478ab6748e3",
+      "Root"
+    ],
+    [
+      "ac1a6661-e96a-5cdf-9c76-c7893e644e3c",
+      "Power In"
+    ],
+    [
+      "4b5e4e9f-3d87-5160-9a98-aedbcac0efe2",
+      "Battery"
+    ],
+    [
+      "99be9ab3-2e06-5424-829b-a66ab08ded97",
+      "Regulator"
+    ],
+    [
+      "ff25c8d3-28de-5508-a9a1-4b02ab181f35",
+      "MCU RF"
+    ],
+    [
+      "181a9fbb-e4fd-5691-98b8-527bdecd4935",
+      "IO"
+    ]
+  ],
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.1,
+        "min_track_width": 0.1,
+        "min_via_annular_width": 0.1,
+        "min_via_diameter": 0.4,
+        "min_through_hole_diameter": 0.2,
+        "min_hole_clearance": 0.15,
+        "min_hole_to_hole": 0.25,
+        "min_copper_edge_clearance": 0.25,
+        "min_silk_clearance": 0.0,
+        "min_text_height": 0.5,
+        "min_text_thickness": 0.08
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.15,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "name": "Power",
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.4,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "name": "RF",
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 3
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VSYS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "CHG_SYS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "CHG_BAT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*VBAT_IN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*BAT_CONN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*LX1"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*LX2"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*3V3_REG"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*Q1_S"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "RF_LORA"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "RF_BLE"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "*SW_IN"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "*SW_OUT1"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "*SW_OUT2"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "*LORA_M_IN"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "*LORA_FEED"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "*UFL_RF"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "*BLE_FEED"
+      }
+    ]
+  }
+}

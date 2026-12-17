@@ -1,0 +1,317 @@
+diff --git a/src/local/BLELocalDevice.cpp b/src/local/BLELocalDevice.cpp
+index fe7e33f..032949e 100644
+--- a/src/local/BLELocalDevice.cpp
++++ b/src/local/BLELocalDevice.cpp
+@@ -457,6 +457,10 @@ void BLELocalDevice::setBinaryConfirmPairing(bool (*binaryConfirmPairing)()){
+   HCI._binaryConfirmPairing = binaryConfirmPairing;
+ }
+ 
++void BLELocalDevice::setStaticPasskey(int32_t passkey){
++  HCI.passkeyEntry.setPasskey(passkey);
++}
++
+ void BLELocalDevice::debug(Stream& stream)
+ {
+   HCI.debug(stream);
+diff --git a/src/local/BLELocalDevice.h b/src/local/BLELocalDevice.h
+index 6c45c06..71e4e16 100644
+--- a/src/local/BLELocalDevice.h
++++ b/src/local/BLELocalDevice.h
+@@ -107,6 +107,10 @@ public:
+ 
+   virtual void setDisplayCode(void (*displayCode)(uint32_t confirmationCode));
+   virtual void setBinaryConfirmPairing(bool (*binaryConfirmPairing)());
++  // Require LE Secure Connections passkey entry with this fixed 6-digit passkey (0..999999); the
++  // central types it. Pairings that would be Just Works or legacy are refused. -1 turns it off.
++  virtual void setStaticPasskey(int32_t passkey);
++#define ARDUINOBLE_HAS_STATIC_PASSKEY 1
+   uint8_t BDaddress[6];
+   
+ protected:
+diff --git a/src/utility/HCI.cpp b/src/utility/HCI.cpp
+index 40afd7c..86d4e62 100644
+--- a/src/utility/HCI.cpp
++++ b/src/utility/HCI.cpp
+@@ -1325,6 +1325,13 @@ void HCIClass::handleEventPkt(uint8_t /*plen*/, uint8_t pdata[])
+           uint8_t encryption = ATT.getPeerEncryption(connectionHandle) | PEER_ENCRYPTION::SENT_PUBKEY;
+           ATT.setPeerEncryption(connectionHandle, encryption);
+ 
++          if(passkeyEntry.enabled()){
++            // Passkey entry: the initiator sends the first Pairing Confirm of each round; ours goes
++            // back from L2CAPSignaling. Start the DHKey calculation now.
++            HCI.sendCommand( (OGF_LE_CTL << 10) | LE_COMMAND::GENERATE_DH_KEY_V1, sizeof(HCI.remotePublicKeyBuffer), HCI.remotePublicKeyBuffer);
++            break;
++          }
++
+ 
+           uint8_t Z = 0;
+ 
+@@ -1507,6 +1514,10 @@ int HCIClass::storeLTK(uint8_t* address, uint8_t* LTK){
+   }
+ }
+ uint8_t HCIClass::localIOCap(){
++  if(passkeyEntry.enabled()){
++    // Static passkey: "display" it (the user knows it); the initiator types it in
++    return IOCAP_DISPLAY_ONLY;
++  }
+   if(_displayCode!=0){
+     /// We have a display
+     if(_binaryConfirmPairing!=0){
+diff --git a/src/utility/HCI.h b/src/utility/HCI.h
+index 532cf5d..801e4e8 100644
+--- a/src/utility/HCI.h
++++ b/src/utility/HCI.h
+@@ -24,6 +24,7 @@
+ #include "bitDescriptions.h"
+ 
+ #include "L2CAPSignaling.h"
++#include "PasskeyEntry.h"
+ 
+ #define OGF_LINK_CTL           0x01
+ #define OGF_HOST_CTL           0x03
+@@ -137,6 +138,7 @@ public:
+   int (*_getLTK)(uint8_t*, uint8_t*) = 0;
+   void (*_displayCode)(uint32_t confirmationCode) = 0;
+   bool (*_binaryConfirmPairing)() = 0;
++  PasskeyEntry passkeyEntry;   // static-passkey entry pairing (off unless setStaticPasskey())
+ 
+ private:
+ 
+diff --git a/src/utility/L2CAPSignaling.cpp b/src/utility/L2CAPSignaling.cpp
+index a758268..77cec6e 100644
+--- a/src/utility/L2CAPSignaling.cpp
++++ b/src/utility/L2CAPSignaling.cpp
+@@ -155,6 +155,17 @@ void L2CAPSignalingClass::handleSecurityData(uint16_t connectionHandle, uint8_t
+       ATT.localKeyDistribution = responseKD; //KeyDistribution(pairingRequest->responderKeyDistribution);
+       // KeyDistribution rkd(pairingRequest->responderKeyDistribution);
+       AuthReq req(pairingRequest->authReq);
++
++      if (HCI.passkeyEntry.enabled()) {
++        HCI.passkeyEntry.reset();
++        if (!PasskeyEntry::acceptsInitiator(pairingRequest->ioCapability, pairingRequest->authReq)) {
++          // Would be Just Works (central can't type the passkey) or legacy pairing: refuse
++          uint8_t ret[2] = {CONNECTION_PAIRING_FAILED, 0x03}; // Authentication Requirements
++          HCI.sendAclPkt(connectionHandle, SECURITY_CID, sizeof(ret), ret);
++          ATT.setPeerEncryption(connectionHandle, NO_ENCRYPTION);
++          return;
++        }
++      }
+ #ifdef _BLE_TRACE_
+       Serial.print("Req has properties: ");
+       Serial.print(req.Bonding()?"bonding, ":"no bonding, ");
+@@ -201,6 +212,26 @@ void L2CAPSignalingClass::handleSecurityData(uint16_t connectionHandle, uint8_t
+     for(int i=0; i<16; i++){
+       HCI.Na[15-i] = pairingRandom->Na[i];
+     }
++    if (HCI.passkeyEntry.enabled()) {
++      uint8_t localX[32], remoteX[32];
++      for(int i=0; i<32; i++){
++        localX[31-i]  = HCI.localPublicKeyBuffer[i];
++        remoteX[31-i] = HCI.remotePublicKeyBuffer[i];
++      }
++      if (!HCI.passkeyEntry.onRandom(HCI.Na, localX, remoteX)) {
++        uint8_t ret[2] = {CONNECTION_PAIRING_FAILED, 0x04}; // Confirm Value Failed (wrong passkey)
++        HCI.sendAclPkt(connectionHandle, SECURITY_CID, sizeof(ret), ret);
++        ATT.setPeerEncryption(connectionHandle, PEER_ENCRYPTION::NO_ENCRYPTION);
++        return;
++      }
++      struct __attribute__ ((packed)) PairingRandomPdu {
++        uint8_t code;
++        uint8_t Nb[16];
++      } rnd = { CONNECTION_PAIRING_RANDOM, {0} };
++      for(int i=0; i<16; i++) rnd.Nb[15-i] = HCI.Nb[i];
++      HCI.sendAclPkt(connectionHandle, SECURITY_CID, sizeof(rnd), &rnd);
++      return;
++    }
+ #ifdef _BLE_TRACE_
+     Serial.println("[Info] Pairing random.");
+ #endif
+@@ -264,6 +295,30 @@ void L2CAPSignalingClass::handleSecurityData(uint16_t connectionHandle, uint8_t
+   else if (code == CONNECTION_PAIRING_RESPONSE)
+   {
+   }
++  else if (code == CONNECTION_PAIRING_CONFIRM)
++  {
++    if (HCI.passkeyEntry.enabled()) {
++      // New round: fresh Nb, then reply with our commitment Cb
++      HCI.leRand(HCI.Nb);
++      HCI.leRand(&HCI.Nb[8]);
++      uint8_t localX[32], remoteX[32];
++      for(int i=0; i<32; i++){
++        localX[31-i]  = HCI.localPublicKeyBuffer[i];
++        remoteX[31-i] = HCI.remotePublicKeyBuffer[i];
++      }
++      struct __attribute__ ((packed)) PairingConfirmPdu {
++        uint8_t code;
++        uint8_t cb[16];
++      } cnf = { CONNECTION_PAIRING_CONFIRM, {0} };
++      if (!HCI.passkeyEntry.onConfirm(l2capSignalingHdr->data, HCI.Nb, localX, remoteX, cnf.cb)) {
++        uint8_t ret[2] = {CONNECTION_PAIRING_FAILED, 0x08}; // Unspecified Reason (out-of-sequence confirm)
++        HCI.sendAclPkt(connectionHandle, SECURITY_CID, sizeof(ret), ret);
++        ATT.setPeerEncryption(connectionHandle, PEER_ENCRYPTION::NO_ENCRYPTION);
++        return;
++      }
++      HCI.sendAclPkt(connectionHandle, SECURITY_CID, sizeof(cnf), &cnf);
++    }
++  }
+   else if(code == CONNECTION_PAIRING_FAILED)
+   {
+ #ifdef _BLE_TRACE_
+@@ -389,6 +444,15 @@ void L2CAPSignalingClass::smCalculateLTKandConfirm(uint16_t handle, uint8_t expe
+   
+   ATT.getPeerIOCap(handle, MasterIOCap);
+   for(int i=0; i<16; i++) R[i] = 0;
++  if (HCI.passkeyEntry.enabled()) {
++    if (!HCI.passkeyEntry.complete()) {
++      uint8_t ret[2] = {CONNECTION_PAIRING_FAILED, 0x0B}; // DHKey check before all passkey rounds: refuse
++      HCI.sendAclPkt(handle, SECURITY_CID, sizeof(ret), ret);
++      ATT.setPeerEncryption(handle, NO_ENCRYPTION);
++      return;
++    }
++    HCI.passkeyEntry.r(R);  // ra = rb = passkey
++  }
+   
+   btct.f6(MacKey, HCI.Na,HCI.Nb,R, MasterIOCap, remoteAddress, localAddress, Ea);
+   btct.f6(MacKey, HCI.Nb,HCI.Na,R, SlaveIOCap, localAddress, remoteAddress, Eb);
+diff --git a/src/utility/PasskeyEntry.cpp b/src/utility/PasskeyEntry.cpp
+new file mode 100644
+index 0000000..5f40a4a
+--- /dev/null
++++ b/src/utility/PasskeyEntry.cpp
+@@ -0,0 +1,60 @@
++// LE Secure Connections passkey entry, responder side: see PasskeyEntry.h.
++#include <string.h>
++#include "btct.h"
++#include "PasskeyEntry.h"
++
++#define PE_IOCAP_KEYBOARD_ONLY     0x02
++#define PE_IOCAP_KEYBOARD_DISPLAY  0x04
++#define PE_AUTHREQ_SC              0x08
++
++bool PasskeyEntry::acceptsInitiator(uint8_t peerIOCap, uint8_t peerAuthReq)
++{
++  if ((peerAuthReq & PE_AUTHREQ_SC) == 0) return false;   // legacy pairing: not supported
++  return peerIOCap == PE_IOCAP_KEYBOARD_ONLY || peerIOCap == PE_IOCAP_KEYBOARD_DISPLAY;
++}
++
++void PasskeyEntry::f4(const uint8_t U[32], const uint8_t V[32], const uint8_t X[16], uint8_t Z, uint8_t out[16])
++{
++  uint8_t m[65];
++  uint8_t key[16];
++  memcpy(m, U, 32);
++  memcpy(m + 32, V, 32);
++  m[64] = Z;
++  memcpy(key, X, 16);
++  btct.AES_CMAC(key, m, sizeof(m), out);
++}
++
++bool PasskeyEntry::onConfirm(const uint8_t caAir[16], const uint8_t Nb[16],
++                             const uint8_t pkLocalX[32], const uint8_t pkRemoteX[32], uint8_t cbAir[16])
++{
++  if (!enabled() || _round >= ROUNDS) return false;
++  for (int i = 0; i < 16; i++) _ca[15 - i] = caAir[i];
++  _haveCa = true;
++  uint8_t cb[16];
++  f4(pkLocalX, pkRemoteX, Nb, roundZ(), cb);              // Cbi = f4(PKbx, PKax, Nbi, rbi)
++  for (int i = 0; i < 16; i++) cbAir[15 - i] = cb[i];
++  return true;
++}
++
++bool PasskeyEntry::onRandom(const uint8_t Na[16], const uint8_t pkLocalX[32], const uint8_t pkRemoteX[32])
++{
++  if (!enabled() || !_haveCa || _round >= ROUNDS) return false;
++  uint8_t ca[16];
++  f4(pkRemoteX, pkLocalX, Na, roundZ(), ca);              // Cai = f4(PKax, PKbx, Nai, rai)
++  uint8_t diff = 0;
++  for (int i = 0; i < 16; i++) diff |= ca[i] ^ _ca[i];
++  _haveCa = false;
++  if (diff != 0) {
++    _round = ROUNDS + 1;                               // poisoned until the next Pairing Request
++    return false;
++  }
++  _round++;
++  return true;
++}
++
++void PasskeyEntry::r(uint8_t R[16]) const
++{
++  memset(R, 0, 16);
++  uint32_t p = _passkey < 0 ? 0 : (uint32_t)_passkey;
++  R[12] = p >> 24; R[13] = p >> 16; R[14] = p >> 8; R[15] = p;
++}
+diff --git a/src/utility/PasskeyEntry.h b/src/utility/PasskeyEntry.h
+new file mode 100644
+index 0000000..43e2c5d
+--- /dev/null
++++ b/src/utility/PasskeyEntry.h
+@@ -0,0 +1,70 @@
++/*
++  LE Secure Connections passkey entry, responder side, with a static passkey
++  (Bluetooth Core Spec v5.x, Vol 3 Part H, 2.3.5.6.3). Added for the Apollo Mesh Nano
++  MeshCore port; not part of upstream ArduinoBLE.
++
++  The node is the responder and has no screen: it advertises IO capability DisplayOnly
++  and "displays" a fixed 6-digit passkey that the user already knows (printed on the
++  label / set from the app). The phone (initiator, KeyboardDisplay or KeyboardOnly)
++  asks the user to type it. 20 rounds of commit/reveal, one per passkey bit:
++
++    initiator -> Pairing Confirm  Cai = f4(PKax, PKbx, Nai, 0x80|ri)
++    responder -> Pairing Confirm  Cbi = f4(PKbx, PKax, Nbi, 0x80|ri)
++    initiator -> Pairing Random   Nai        (responder checks Cai)
++    responder -> Pairing Random   Nbi
++
++  then DHKey check with Ea/Eb = f6(..., R = passkey, ...).
++
++  All byte arrays here are big-endian (most significant byte first, as the spec writes
++  them and as btct uses them); the SMP PDUs on air are little-endian.
++*/
++#ifndef _PASSKEY_ENTRY_H_
++#define _PASSKEY_ENTRY_H_
++
++#include <stdint.h>
++
++class PasskeyEntry {
++public:
++  static const uint8_t ROUNDS = 20;
++
++  // Static passkey 0..999999, or -1 for off (ArduinoBLE's original numeric comparison / Just Works).
++  void setPasskey(int32_t passkey) { _passkey = (passkey >= 0 && passkey <= 999999) ? passkey : -1; reset(); }
++  bool enabled() const { return _passkey >= 0; }
++  int32_t passkey() const { return _passkey; }
++
++  // Start of a new pairing: forget any half-finished one.
++  void reset() { _round = 0; _haveCa = false; }
++
++  // With a passkey set the node is DisplayOnly, so the association model is passkey entry only when
++  // the initiator can type (KeyboardOnly/KeyboardDisplay) and uses Secure Connections; anything else
++  // would fall back to Just Works or legacy pairing, so it must be refused.
++  static bool acceptsInitiator(uint8_t peerIOCap, uint8_t peerAuthReq);
++
++  // f4(U, V, X, Z) = AES-CMAC_X(U || V || Z), all big-endian. Out is big-endian.
++  static void f4(const uint8_t U[32], const uint8_t V[32], const uint8_t X[16], uint8_t Z, uint8_t out[16]);
++
++  // Initiator's Pairing Confirm (Cai, as received on air). Nb is this round's fresh responder nonce
++  // (big-endian, from the controller's RNG). pkLocalX/pkRemoteX: public-key X coordinates, big-endian.
++  // Writes Cbi as it goes on air (little-endian). Returns false if all rounds are already done.
++  bool onConfirm(const uint8_t caAir[16], const uint8_t Nb[16],
++                 const uint8_t pkLocalX[32], const uint8_t pkRemoteX[32], uint8_t cbAir[16]);
++
++  // Initiator's Pairing Random (Nai, big-endian). Checks it against the stored Cai. On success the
++  // round is complete and the caller sends Nbi; on failure the caller sends Pairing Failed 0x04.
++  bool onRandom(const uint8_t Na[16], const uint8_t pkLocalX[32], const uint8_t pkRemoteX[32]);
++
++  bool complete() const { return _round == ROUNDS; }
++  uint8_t round() const { return _round; }
++
++  // R for f6 (ra = rb = the passkey as a 128-bit number), big-endian.
++  void r(uint8_t R[16]) const;
++
++private:
++  uint8_t roundZ() const { return 0x80 | ((_passkey >> _round) & 1); }
++  int32_t _passkey = -1;
++  uint8_t _round = 0;
++  bool _haveCa = false;
++  uint8_t _ca[16];   // big-endian
++};
++
++#endif

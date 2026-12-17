@@ -1,0 +1,32 @@
+Ref,Qty,Part,Description,Package,Est. unit cost USD,Status,Notes
+# Planning BOM with prices. The schematic-derived BOM is kicad/bom-generated.csv (refs/values/footprints).,,,,,,,
+U1,1,RAK11720 (RF-pad variant),Apollo3 Blue + SX1262 module,15.5x15x2.6 mm LGA,15.00,footprint drawn,Order the RF-pad variant (no MHF4); custom fp from RAK land pattern
+U2,1,TI BQ25185,1A linear charger with power path,WSON-10 DLH 2x2 mm,1.25,datasheet checked,VSET 18k=4.2V 3.6k=3.6V open=disabled; ISET 300/R; CE active-low
+U3,1,TI TPS63900,75 nA Iq buck-boost 1.8-5.5 V in,WSON-10 DSK 2.5x2.5 mm,1.50,datasheet checked,CFG1 36.5k CFG2 0R = 3.3V; >400 mA at VIN>=2.0V; L 2.2uH
+U4,1,Skyworks SKY13351-378LF,SPDT RF switch for LoRa antenna select,MLPD-6 1x1 mm,0.50,datasheet checked,P0.5dB +30 dBm @2.7V ctrl; IL 0.35 dB; ICC 5 uA typ; all RF ports DC-blocked (100 pF)
+U5,1,TI TPS22916CYFP,Expansion-port load switch,DSBGA-4 YFP,0.30,datasheet checked,A1 VOUT A2 VIN B1 GND B2 ON; VIH 1 V
+U6-U7,2,TI LM66100DCK,Ideal diodes for VBAT and CHG_SYS into VSYS,SC-70-6,0.35,datasheet checked,CE tied to VOUT (RCB mode); VIN to -6 V
+U8,1,74LVC1G04,Inverter for RF switch V2,SC-70-5,0.08,candidate,
+Q1,1,Dual P-FET low-Vth (part TBD),Back-to-back charge-path disconnect,SOT-363,0.15,candidate,Low Rds(on) at Vgs = -2.8 V (LiFePO4 low end)
+Q2,1,Dual N-FET logic-level (part TBD),MODE_CHG gate driver + TS fault,SOT-363,0.06,candidate,Vgs(th) max <= 1.2 V; plain 2N7002 (up to 2.5 V) is NOT acceptable
+Q4,1,P-FET small signal,Battery divider high-side switch,SOT-23/SOT-723,0.05,candidate,
+Q5,1,N-FET small signal,Battery divider switch driver,SOT-723,0.04,candidate,
+D1,1,TVS 5V,VBUS ESD/surge,SOD-523,0.05,candidate,
+D2,1,LED low-current,Status LED,0603,0.03,candidate,
+D3,1,Low-cap ESD diode,U.FL ESD,0201/0402,0.08,candidate,RF-rated <0.3 pF
+DIP1,1,Nidec Copal CHS-06B (6-pos 1.27 mm SMD DIP),Config switches,SMD 7.62 mm row,0.65,footprint chosen,CHS-06A (flush) also fits the same land pattern
+SW1,1,Omron B3U-3000P,User button (side-actuated),SMD 3x2.5 mm,0.35,footprint chosen,Side push faces enclosure edge
+SW2,1,Omron B3U-1000P,Reset (top-actuated; pinhole access),SMD 3x2.5 mm,0.30,footprint chosen,
+J1,1,JST-PH 3-pin SMD (S3B-PH-SM4-TB),Battery input + NTC,SMD RA,0.25,candidate,Pin 3 NTC via JP3 (open)
+J2,1,USB-C 16-pin power+USB2,Charging/power,SMD,0.40,candidate,Needs 5.1k on CC1/CC2
+J3,1,U.FL / IPEX MHF1,External LoRa antenna,SMD,0.40,candidate,
+J4,1,Tag-Connect TC2030-NL footprint,SWD,pads,0.00,candidate,
+J5,1,Test pads 3x D1.0 mm P1.5,Debug UART (TX/RX/GND),pads,0.00,footprint drawn,
+J6,1,JST-SH 6-pin SMD (SM06B-SRSS-TB),Expansion (GPS/I2C/UART),SMD RA,0.25,proposed,
+AE1,1,TI SWRA416 miniature helical PCB antenna 868/915 (board copper; not a purchased part),Internal LoRa antenna,copper ~20x7 mm,0.00,chosen - needs tuning,Free; uses ~25x13 mm board end incl. clearance; tune pi-match on first boards
+AE2,1,Johanson 2450AT18A100,BLE chip antenna,1206 (3.2x1.6 mm),0.30,footprint chosen,Pad 2 is mounting-only (NC); follow Johanson clearance drawing
+L1,1,Murata DFE252012F-2R2M,TPS63900 inductor 2.2 uH,1008 (2.5x2.0 mm),0.20,footprint chosen,Generic L_1008_2520Metric; check Murata land pattern at layout
+C*,~20,MLCC 0603/0402,Decoupling/bulk/RF matching,0603,0.60,,100 uF low-leakage bulk on 3V3
+R*,~25,Resistors 0603/0402,Pull/divider/VSET/ISET/CC,0603,0.40,,Several 10 MOhm and 1 MOhm
+JP1-2,2,Solder bridge,Battery-side and 3V3 current measurement,pads,0.00,,
+PCB,1,4-layer FR-4 0.8 mm ENIG 1 oz all layers,30x45 mm,—,2.50,,Qty-5 prototype pricing will be much higher

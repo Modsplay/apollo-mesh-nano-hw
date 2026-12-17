@@ -1,0 +1,6 @@
+(version 1)
+# Board setup allows 0.15 mm hole clearance only so this file can grant it to one footprint.
+(rule "hole clearance" (constraint hole_clearance (min 0.25)))
+# GCT USB4105 land pattern: its locating pegs sit 0.194 mm from the A1/A12/B1/B12 pads.
+(rule "USB4105 pegs" (condition "A.memberOfFootprint('J2') && B.memberOfFootprint('J2')")
+  (constraint hole_clearance (min 0.15)))

@@ -1,0 +1,390 @@
+diff --git a/arch/stm32/Adafruit_LittleFS_stm32/src/Adafruit_LittleFS_File.h b/arch/stm32/Adafruit_LittleFS_stm32/src/Adafruit_LittleFS_File.h
+index 13c7058..f09e522 100644
+--- a/arch/stm32/Adafruit_LittleFS_stm32/src/Adafruit_LittleFS_File.h
++++ b/arch/stm32/Adafruit_LittleFS_stm32/src/Adafruit_LittleFS_File.h
+@@ -23,6 +23,8 @@
+  */
+ 
+ #ifndef ADAFRUIT_LITTLEFS_FILE_H_
++#include <stdarg.h>
++#include <stdio.h>
+ #define ADAFRUIT_LITTLEFS_FILE_H_
+ 
+ // Forward declaration
+@@ -51,6 +53,18 @@ class File : public Stream
+     //------------- Stream API -------------//
+     virtual size_t write (uint8_t ch);
+     virtual size_t write (uint8_t const *buf, size_t size);
++#ifdef APOLLO3_PLATFORM
++    // The Apollo3 core's Print has no printf(); MeshCore writes its text files with it.
++    size_t printf(const char* fmt, ...) __attribute__((format(printf, 2, 3))) {
++      char buf[256];
++      va_list ap;
++      va_start(ap, fmt);
++      int n = vsnprintf(buf, sizeof(buf), fmt, ap);
++      va_end(ap);
++      if (n < 0) return 0;
++      return write((const uint8_t*)buf, (size_t)n < sizeof(buf) ? (size_t)n : sizeof(buf) - 1);
++    }
++#endif
+     size_t write(const char *str) {
+       if (str == NULL) return 0;
+       return write((const uint8_t *)str, strlen(str));
+diff --git a/examples/companion_radio/DataStore.cpp b/examples/companion_radio/DataStore.cpp
+index 06c56a7..9f07e7b 100644
+--- a/examples/companion_radio/DataStore.cpp
++++ b/examples/companion_radio/DataStore.cpp
+@@ -8,7 +8,7 @@
+ #endif
+ 
+ DataStore::DataStore(FILESYSTEM& fs, mesh::RTCClock& clock) : _fs(&fs), _fsExtra(nullptr), _clock(&clock),
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+     identity_store(fs, "")
+ #elif defined(RP2040_PLATFORM)
+     identity_store(fs, "/identity")
+@@ -20,7 +20,7 @@ DataStore::DataStore(FILESYSTEM& fs, mesh::RTCClock& clock) : _fs(&fs), _fsExtra
+ 
+ #if defined(EXTRAFS) || defined(QSPIFLASH)
+ DataStore::DataStore(FILESYSTEM& fs, FILESYSTEM& fsExtra, mesh::RTCClock& clock) : _fs(&fs), _fsExtra(&fsExtra), _clock(&clock),
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+     identity_store(fs, "")
+ #elif defined(RP2040_PLATFORM)
+     identity_store(fs, "/identity")
+@@ -32,7 +32,7 @@ DataStore::DataStore(FILESYSTEM& fs, FILESYSTEM& fsExtra, mesh::RTCClock& clock)
+ #endif
+ 
+ static File openWrite(FILESYSTEM* fs, const char* filename) {
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   fs->remove(filename);
+   return fs->open(filename, FILE_O_WRITE);
+ #elif defined(RP2040_PLATFORM)
+@@ -42,7 +42,7 @@ static File openWrite(FILESYSTEM* fs, const char* filename) {
+ #endif
+ }
+ 
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   static uint32_t _ContactsChannelsTotalBlocks = 0;
+ #endif
+ 
+@@ -51,7 +51,7 @@ void DataStore::begin() {
+   identity_store.begin();
+ #endif
+ 
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   _ContactsChannelsTotalBlocks = _getContactsChannelsFS()->_getFS()->cfg->block_count;
+   checkAdvBlobFile();
+   #if defined(EXTRAFS) || defined(QSPIFLASH)
+@@ -68,7 +68,7 @@ void DataStore::begin() {
+   #include <nvs_flash.h>
+ #elif defined(RP2040_PLATFORM)
+   #include <LittleFS.h>
+-#elif defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#elif defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   #if defined(QSPIFLASH)
+     #include <CustomLFS_QSPIFlash.h>
+   #elif defined(EXTRAFS)
+@@ -78,7 +78,7 @@ void DataStore::begin() {
+   #endif
+ #endif
+ 
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+ int _countLfsBlock(void *p, lfs_block_t block){
+       if (block > _ContactsChannelsTotalBlocks) {
+         MESH_DEBUG_PRINTLN("ERROR: Block %d exceeds filesystem bounds - CORRUPTION DETECTED!", block);
+@@ -108,7 +108,7 @@ uint32_t DataStore::getStorageUsedKb() const {
+   info.usedBytes = 0;
+   _fs->info(info);
+   return info.usedBytes / 1024;
+-#elif defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#elif defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   const lfs_config* config = _getContactsChannelsFS()->_getFS()->cfg;
+   int usedBlockCount = _getLfsUsedBlockCount(_getContactsChannelsFS());
+   int usedBytes = config->block_size * usedBlockCount;
+@@ -126,7 +126,7 @@ uint32_t DataStore::getStorageTotalKb() const {
+   info.totalBytes = 0;
+   _fs->info(info);
+   return info.totalBytes / 1024;
+-#elif defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#elif defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   const lfs_config* config = _getContactsChannelsFS()->_getFS()->cfg;
+   int totalBytes = config->block_size * config->block_count;
+   return totalBytes / 1024;
+@@ -136,7 +136,7 @@ uint32_t DataStore::getStorageTotalKb() const {
+ }
+ 
+ File DataStore::openRead(const char* filename) {
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   return _fs->open(filename, FILE_O_READ);
+ #elif defined(RP2040_PLATFORM)
+   return _fs->open(filename, "r");
+@@ -146,7 +146,7 @@ File DataStore::openRead(const char* filename) {
+ }
+ 
+ File DataStore::openRead(FILESYSTEM* fs, const char* filename) {
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   return fs->open(filename, FILE_O_READ);
+ #elif defined(RP2040_PLATFORM)
+   return fs->open(filename, "r");
+@@ -164,7 +164,7 @@ bool DataStore::removeFile(FILESYSTEM* fs, const char* filename) {
+ }
+ 
+ bool DataStore::formatFileSystem() {
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   if (_fsExtra == nullptr) {
+     return _fs->format();
+   } else {
+@@ -365,7 +365,7 @@ void DataStore::saveChannels(DataStoreHost* host) {
+   }
+ }
+ 
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+ 
+ #define MAX_ADVERT_PKT_LEN   (2 + 32 + PUB_KEY_SIZE + 4 + SIGNATURE_SIZE + MAX_ADVERT_DATA_SIZE)
+ 
+diff --git a/examples/companion_radio/DataStore.h b/examples/companion_radio/DataStore.h
+index b2100fe..9af106e 100644
+--- a/examples/companion_radio/DataStore.h
++++ b/examples/companion_radio/DataStore.h
+@@ -20,7 +20,7 @@ class DataStore {
+   IdentityStore identity_store;
+ 
+   void loadPrefsInt(const char *filename, NodePrefs& prefs);
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   void checkAdvBlobFile();
+ #endif
+ 
+diff --git a/examples/companion_radio/MyMesh.h b/examples/companion_radio/MyMesh.h
+index 28694b8..ab7fca5 100644
+--- a/examples/companion_radio/MyMesh.h
++++ b/examples/companion_radio/MyMesh.h
+@@ -14,7 +14,7 @@
+ #define FIRMWARE_VERSION "v1.19.0"
+ #endif
+ 
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+ #include <InternalFileSystem.h>
+ #elif defined(RP2040_PLATFORM)
+ #include <LittleFS.h>
+diff --git a/examples/companion_radio/main.cpp b/examples/companion_radio/main.cpp
+index 57a33c1..311bc83 100644
+--- a/examples/companion_radio/main.cpp
++++ b/examples/companion_radio/main.cpp
+@@ -35,6 +35,10 @@ MultiSerialInterface interface_manager;
+     // include rp2040 (Pico W / CYW43) bluetooth interface
+     #include <helpers/rp2040/SerialBLEInterface.h>
+     SerialBLEInterface bluetooth_interface;
++  #elif defined(APOLLO3_PLATFORM)
++    // include Apollo3 (ArduinoBLE on Cordio) bluetooth interface
++    #include <helpers/apollo3/SerialBLEInterface.h>
++    SerialBLEInterface bluetooth_interface;
+   #else
+     #error "SerialBLEInterface is not defined for this platform"
+   #endif
+@@ -89,7 +93,7 @@ MultiSerialInterface interface_manager;
+ #endif
+ 
+ // platform file system
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   #include <InternalFileSystem.h>
+   #if defined(QSPIFLASH)
+     #include <CustomLFS_QSPIFlash.h>
+@@ -161,7 +165,7 @@ void setup() {
+ 
+   fast_rng.begin(radio_driver.getRngSeed());
+ 
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   InternalFS.begin();
+   #if defined(QSPIFLASH)
+     if (!QSPIFlash.begin()) {
+@@ -364,7 +368,7 @@ void loop() {
+ #endif
+ 
+   if (!the_mesh.hasPendingWork()) {
+-#if defined(NRF52_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(APOLLO3_PLATFORM)
+     board.sleep(0); // nrf ignores seconds param, sleeps whenever possible
+ #endif
+   }
+diff --git a/examples/simple_repeater/MyMesh.cpp b/examples/simple_repeater/MyMesh.cpp
+index be7d68e..1c2c8ef 100644
+--- a/examples/simple_repeater/MyMesh.cpp
++++ b/examples/simple_repeater/MyMesh.cpp
+@@ -512,7 +512,7 @@ mesh::Packet *MyMesh::createSelfAdvert() {
+ }
+ 
+ File MyMesh::openAppend(const char *fname) {
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   return _fs->open(fname, FILE_O_WRITE);
+ #elif defined(RP2040_PLATFORM)
+   return _fs->open(fname, "a");
+@@ -1154,7 +1154,7 @@ void MyMesh::applyTempRadioParams(float freq, float bw, uint8_t sf, uint8_t cr,
+ }
+ 
+ bool MyMesh::formatFileSystem() {
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   return InternalFS.format();
+ #elif defined(RP2040_PLATFORM)
+   return LittleFS.format();
+@@ -1313,7 +1313,7 @@ void MyMesh::formatPacketStatsReply(char *reply) {
+ }
+ 
+ void MyMesh::saveIdentity(const mesh::LocalIdentity &new_id) {
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   IdentityStore store(*_fs, "");
+ #elif defined(ESP32)
+   IdentityStore store(*_fs, "/identity");
+diff --git a/examples/simple_repeater/MyMesh.h b/examples/simple_repeater/MyMesh.h
+index 77955c4..0a645da 100644
+--- a/examples/simple_repeater/MyMesh.h
++++ b/examples/simple_repeater/MyMesh.h
+@@ -5,7 +5,7 @@
+ #include <RTClib.h>
+ #include <target.h>
+ 
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   #include <InternalFileSystem.h>
+ #elif defined(RP2040_PLATFORM)
+   #include <LittleFS.h>
+diff --git a/examples/simple_repeater/main.cpp b/examples/simple_repeater/main.cpp
+index cb1a7d6..d71b5de 100644
+--- a/examples/simple_repeater/main.cpp
++++ b/examples/simple_repeater/main.cpp
+@@ -63,7 +63,7 @@ void setup() {
+   fast_rng.begin(radio_driver.getRngSeed());
+ 
+   FILESYSTEM* fs;
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   InternalFS.begin();
+   fs = &InternalFS;
+   IdentityStore store(InternalFS, "");
+@@ -201,7 +201,7 @@ void loop() {
+   external_watchdog.loop();
+ #endif
+   if (the_mesh.getNodePrefs()->powersaving_enabled && !the_mesh.hasPendingWork()) {
+-#if defined(NRF52_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(APOLLO3_PLATFORM)
+     board.sleep(0); // nrf ignores seconds param, sleeps whenever possible
+ #else
+     if (the_mesh.millisHasNowPassed(POWERSAVING_FIRSTSLEEP_SECS * 1000)) { // To check if it is time to sleep
+diff --git a/src/helpers/ClientACL.cpp b/src/helpers/ClientACL.cpp
+index 8a55962..a2370ea 100644
+--- a/src/helpers/ClientACL.cpp
++++ b/src/helpers/ClientACL.cpp
+@@ -1,7 +1,7 @@
+ #include "ClientACL.h"
+ 
+ static File openWrite(FILESYSTEM* _fs, const char* filename) {
+-  #if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++  #if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+     _fs->remove(filename);
+     return _fs->open(filename, FILE_O_WRITE);
+   #elif defined(RP2040_PLATFORM)
+diff --git a/src/helpers/CommonCLI.cpp b/src/helpers/CommonCLI.cpp
+index 436dc5c..17cc288 100644
+--- a/src/helpers/CommonCLI.cpp
++++ b/src/helpers/CommonCLI.cpp
+@@ -141,7 +141,7 @@ void CommonCLI::loadPrefsInt(FILESYSTEM* fs, const char* filename) {  // Legacy
+ }
+ 
+ bool CommonCLI::savePrefs(FILESYSTEM* fs) {
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   fs->remove("/prefs.json");
+   File file = fs->open("/prefs.json", FILE_O_WRITE);
+ #elif defined(RP2040_PLATFORM)
+diff --git a/src/helpers/IdentityStore.cpp b/src/helpers/IdentityStore.cpp
+index dc85d69..6fcf4c8 100644
+--- a/src/helpers/IdentityStore.cpp
++++ b/src/helpers/IdentityStore.cpp
+@@ -46,7 +46,7 @@ bool IdentityStore::save(const char *name, const mesh::LocalIdentity& id) {
+   char filename[40];
+   sprintf(filename, "%s/%s.id", _dir, name);
+ 
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   _fs->remove(filename);
+   File file = _fs->open(filename, FILE_O_WRITE);
+ #elif defined(RP2040_PLATFORM)
+@@ -68,7 +68,7 @@ bool IdentityStore::save(const char *name, const mesh::LocalIdentity& id, const
+   char filename[40];
+   sprintf(filename, "%s/%s.id", _dir, name);
+ 
+-#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   _fs->remove(filename);
+   File file = _fs->open(filename, FILE_O_WRITE);
+ #elif defined(RP2040_PLATFORM)
+diff --git a/src/helpers/IdentityStore.h b/src/helpers/IdentityStore.h
+index d0d7ee4..53fd30d 100644
+--- a/src/helpers/IdentityStore.h
++++ b/src/helpers/IdentityStore.h
+@@ -3,7 +3,7 @@
+ #if defined(ESP32) || defined(RP2040_PLATFORM)
+   #include <FS.h>
+   #define FILESYSTEM  fs::FS
+-#elif defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++#elif defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+   #include <Adafruit_LittleFS.h>
+   #define FILESYSTEM  Adafruit_LittleFS
+ 
+diff --git a/src/helpers/RegionMap.cpp b/src/helpers/RegionMap.cpp
+index 16a8e1f..d9c4e42 100644
+--- a/src/helpers/RegionMap.cpp
++++ b/src/helpers/RegionMap.cpp
+@@ -59,7 +59,7 @@ static const char* skip_hash(const char* name) {
+ }
+ 
+ static File openWrite(FILESYSTEM* _fs, const char* filename) {
+-  #if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM)
++  #if defined(NRF52_PLATFORM) || defined(STM32_PLATFORM) || defined(APOLLO3_PLATFORM)
+     _fs->remove(filename);
+     return _fs->open(filename, FILE_O_WRITE);
+   #elif defined(RP2040_PLATFORM)
+@@ -290,11 +290,10 @@ void RegionMap::printChildRegions(int indent, const RegionEntry* parent, Stream&
+     out.print(' ');
+   }
+ 
+-  if (parent->flags & REGION_DENY_FLOOD) {
+-    out.printf("%s%s\n", skip_hash(parent->name), parent->id == home_id ? "^" : "");
+-  } else {
+-    out.printf("%s%s F\n", skip_hash(parent->name), parent->id == home_id ? "^" : "");
+-  }
++  // print(), not printf(): Stream has no printf() on every core (e.g. the Apollo3's)
++  out.print(skip_hash(parent->name));
++  if (parent->id == home_id) out.print('^');
++  out.print((parent->flags & REGION_DENY_FLOOD) ? "\n" : " F\n");
+ 
+   for (int i = 0; i < num_regions; i++) {
+     auto r = &regions[i];
+diff --git a/src/helpers/radiolib/CustomSX1262.h b/src/helpers/radiolib/CustomSX1262.h
+index b4ee6c9..be08f80 100644
+--- a/src/helpers/radiolib/CustomSX1262.h
++++ b/src/helpers/radiolib/CustomSX1262.h
+@@ -41,6 +41,8 @@ class CustomSX1262 : public SX1262 {
+   #if defined(P_LORA_SCLK)
+     #ifdef NRF52_PLATFORM
+       if (spi) { spi->setPins(P_LORA_MISO, P_LORA_SCLK, P_LORA_MOSI); spi->begin(); }
++    #elif defined(APOLLO3_PLATFORM)
++      if (spi) spi->begin();   // Mbed SPI: pins are fixed by the SPI object's constructor
+     #elif defined(RP2040_PLATFORM)
+       if (spi) {
+         spi->setMISO(P_LORA_MISO);

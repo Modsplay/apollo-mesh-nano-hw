@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "apollo-mesh-nano")(type "KiCad")(uri "${KIPRJMOD}/apollo-mesh-nano.pretty")(options "")(descr "Apollo Mesh Nano custom footprints"))
+)

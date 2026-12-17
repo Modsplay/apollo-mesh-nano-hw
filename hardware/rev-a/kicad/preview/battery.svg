@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1188" viewBox="0 0 1680 1188">
+<rect width="100%" height="100%" fill="#fffdf8"/>
+<rect x="40.0" y="40.0" width="1600.0" height="1108.0" fill="none" stroke="#999" stroke-width="1.5"/>
+<text x="60.0" y="72.0" font-size="13.2" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="bold" font-style="normal">Apollo Mesh Nano Rev A - Universal battery input, charge-path isolation, sense</text>
+<text x="61.0" y="103.4" font-size="8.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Battery connector</text>
+<text x="61.0" y="250.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="italic">JP1: cut to measure battery-side current. Reverse polarity:</text>
+<text x="61.0" y="258.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="italic">LM66100 VIN withstands -6 V; Q1 pair blocks both ways.</text>
+<rect x="50.8" y="86.4" width="330.6" height="178.6" fill="none" stroke="#c9c2b0" stroke-dasharray="6 4" rx="6"/>
+<rect x="121.9" y="142.2" width="40.6" height="40.6" fill="#fff6d5" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="111.8" y1="152.4" x2="121.9" y2="152.4" stroke="#a0262a" stroke-width="1.3"/>
+<text x="124.3" y="154.2" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">BAT+</text>
+<text x="116.8" y="150.8" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">1</text>
+<line x1="111.8" y1="162.6" x2="121.9" y2="162.6" stroke="#a0262a" stroke-width="1.3"/>
+<text x="124.3" y="164.4" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">GND</text>
+<text x="116.8" y="161.0" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">2</text>
+<line x1="111.8" y1="172.7" x2="121.9" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
+<text x="124.3" y="174.5" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">NTC</text>
+<text x="116.8" y="171.1" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">3</text>
+<line x1="142.2" y1="193.0" x2="142.2" y2="182.9" stroke="#a0262a" stroke-width="1.3"/>
+<text x="143.8" y="180.5" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal" transform="rotate(-90 143.8 180.5)">MP</text>
+<text x="140.6" y="188.0" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#a0262a" font-weight="normal" font-style="normal">MP</text>
+<text x="121.9" y="127.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">J1</text>
+<text x="121.9" y="137.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">JST-PH 3P</text>
+<line x1="111.8" y1="152.4" x2="101.6" y2="152.4" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="99.2" y="154.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal">BAT_CONN</text>
+<line x1="111.8" y1="162.6" x2="101.6" y2="162.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="80.2" y="158.6" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="96.0" y="164.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">GND</text>
+<line x1="111.8" y1="172.7" x2="101.6" y2="172.7" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="63.4" y="168.7" width="38.2" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="96.0" y="174.5" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">BAT_NTC</text>
+<path d="M139.0,189.8 L145.4,196.2 M139.0,196.2 L145.4,189.8" stroke="#1f4fbf" stroke-width="1.5"/>
+<rect x="247.9" y="117.9" width="5.1" height="8.1" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<rect x="255.0" y="117.9" width="5.1" height="8.1" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<rect x="253.0" y="120.4" width="2.0" height="3.0" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="233.7" y1="121.9" x2="243.8" y2="121.9" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="274.3" y1="121.9" x2="264.2" y2="121.9" stroke="#a0262a" stroke-width="1.3"/>
+<text x="254.0" y="112.8" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#111" font-weight="bold" font-style="normal">JP1</text>
+<text x="254.0" y="137.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555" font-weight="normal" font-style="normal">I_BAT</text>
+<line x1="233.7" y1="121.9" x2="223.5" y2="121.9" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="221.1" y="123.7" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal">BAT_CONN</text>
+<line x1="274.3" y1="121.9" x2="284.5" y2="121.9" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="286.9" y="123.7" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal">VBAT_IN</text>
+<polyline points="337.3,179.8 353.6,179.8" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="337.3,185.9 353.6,185.9" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="345.4" y1="167.6" x2="345.4" y2="179.8" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="345.4" y1="198.1" x2="345.4" y2="185.9" stroke="#a0262a" stroke-width="1.3"/>
+<text x="358.6" y="180.3" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">C4</text>
+<text x="358.6" y="190.5" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">10u</text>
+<line x1="345.4" y1="167.6" x2="345.4" y2="157.5" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="347.2" y="155.1" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 347.2 155.1)">VBAT_IN</text>
+<line x1="345.4" y1="198.1" x2="345.4" y2="208.3" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="341.4" y="208.3" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="347.2" y="213.9" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 347.2 213.9)">GND</text>
+<text x="422.0" y="103.4" font-size="8.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Charge-path enable (DIP 3) - fail-safe: OPEN = no charging</text>
+<text x="422.0" y="265.5" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="italic">Q2A switches Q1 on. Q2B pulls BQ25185 CE low (charge enable). Both off when DIP3 open.</text>
+<rect x="411.9" y="86.4" width="616.4" height="185.8" fill="none" stroke="#c9c2b0" stroke-dasharray="6 4" rx="6"/>
+<circle cx="479.6" cy="142.2" r="2.0" fill="none" stroke="#7a1f1f" stroke-width="1.2"/>
+<circle cx="495.8" cy="142.2" r="2.0" fill="none" stroke="#7a1f1f" stroke-width="1.2"/>
+<polyline points="481.3,141.0 495.3,135.8" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<rect x="474.5" y="133.0" width="26.4" height="14.4" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="467.4" y1="142.2" x2="474.5" y2="142.2" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="508.0" y1="142.2" x2="500.9" y2="142.2" stroke="#a0262a" stroke-width="1.3"/>
+<text x="487.7" y="128.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#111" font-weight="bold" font-style="normal">DIP1</text>
+<text x="487.7" y="158.6" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555" font-weight="normal" font-style="normal">CHS-06B</text>
+<line x1="467.4" y1="142.2" x2="457.2" y2="142.2" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="454.8" y="144.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal">VBAT_IN</text>
+<line x1="508.0" y1="142.2" x2="518.2" y2="142.2" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="520.6" y="144.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal">MODE_CHG</text>
+<rect x="575.1" y="172.7" width="8.1" height="20.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="579.1" y1="167.6" x2="579.1" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="579.1" y1="198.1" x2="579.1" y2="193.0" stroke="#a0262a" stroke-width="1.3"/>
+<text x="588.3" y="180.3" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">R14</text>
+<text x="588.3" y="190.5" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">10M</text>
+<line x1="579.1" y1="167.6" x2="579.1" y2="157.5" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="580.9" y="155.1" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 580.9 155.1)">MODE_CHG</text>
+<line x1="579.1" y1="198.1" x2="579.1" y2="208.3" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="575.1" y="208.3" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="580.9" y="213.9" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 580.9 213.9)">GND</text>
+<polyline points="621.8,179.8 638.0,179.8" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="621.8,185.9 638.0,185.9" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="629.9" y1="167.6" x2="629.9" y2="179.8" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="629.9" y1="198.1" x2="629.9" y2="185.9" stroke="#a0262a" stroke-width="1.3"/>
+<text x="643.1" y="180.3" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">C5</text>
+<text x="643.1" y="190.5" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">1n</text>
+<line x1="629.9" y1="167.6" x2="629.9" y2="157.5" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="631.7" y="155.1" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 631.7 155.1)">MODE_CHG</text>
+<line x1="629.9" y1="198.1" x2="629.9" y2="208.3" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="625.9" y="208.3" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="631.7" y="213.9" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 631.7 213.9)">GND</text>
+<polyline points="736.6,170.2 736.6,155.0" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="739.6,171.8 739.6,153.4" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="739.6,155.4 751.8,155.4 751.8,152.4" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="739.6,169.7 751.8,169.7 751.8,172.7" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="744.1,162.6 751.8,162.6 751.8,169.7" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="740.1,162.6 744.1,160.6 744.1,164.6 740.1,162.6" fill="#7a1f1f" stroke="#7a1f1f" stroke-width="1.5"/>
+<circle cx="744.9" cy="162.6" r="12.0" fill="none" stroke="#7a1f1f" stroke-width="1.2"/>
+<line x1="721.4" y1="162.6" x2="736.6" y2="162.6" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="751.8" y1="142.2" x2="751.8" y2="152.4" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="751.8" y1="182.9" x2="751.8" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
+<text x="760.1" y="160.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">Q2</text>
+<text x="760.1" y="170.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">dual NMOS, Vth&lt;1.2V</text>
+<line x1="721.4" y1="162.6" x2="711.2" y2="162.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="708.8" y="164.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal">MODE_CHG</text>
+<line x1="751.8" y1="142.2" x2="751.8" y2="132.1" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="753.6" y="129.7" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 753.6 129.7)">Q1_G</text>
+<line x1="751.8" y1="182.9" x2="751.8" y2="193.0" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="747.8" y="193.0" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="753.6" y="198.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 753.6 198.6)">GND</text>
+<polyline points="919.5,190.5 919.5,175.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="922.5,192.1 922.5,173.7" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="922.5,175.8 934.7,175.8 934.7,172.7" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="922.5,190.0 934.7,190.0 934.7,193.0" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="927.0,182.9 934.7,182.9 934.7,190.0" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="923.0,182.9 927.0,180.9 927.0,184.9 923.0,182.9" fill="#7a1f1f" stroke="#7a1f1f" stroke-width="1.5"/>
+<circle cx="927.8" cy="182.9" r="12.0" fill="none" stroke="#7a1f1f" stroke-width="1.2"/>
+<line x1="904.2" y1="182.9" x2="919.5" y2="182.9" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="934.7" y1="162.6" x2="934.7" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="934.7" y1="203.2" x2="934.7" y2="193.0" stroke="#a0262a" stroke-width="1.3"/>
+<text x="943.0" y="180.3" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">Q2</text>
+<text x="943.0" y="190.5" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">dual NMOS, Vth&lt;1.2V</text>
+<line x1="904.2" y1="182.9" x2="894.1" y2="182.9" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="891.7" y="184.7" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal">MODE_CHG</text>
+<line x1="934.7" y1="162.6" x2="934.7" y2="152.4" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="930.7" y="118.4" width="8.0" height="34.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="936.5" y="146.8" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 936.5 146.8)">CHG_CE</text>
+<line x1="934.7" y1="203.2" x2="934.7" y2="213.4" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="930.7" y="213.4" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="936.5" y="219.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 936.5 219.0)">GND</text>
+<text x="1068.9" y="103.4" font-size="8.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Charge-path disconnect (back-to-back PMOS)</text>
+<text x="1068.9" y="262.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="italic">Common-source pair: body diodes oppose, so OFF blocks</text>
+<text x="1068.9" y="270.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="italic">both directions.</text>
+<rect x="1058.7" y="86.4" width="306.2" height="190.3" fill="none" stroke="#c9c2b0" stroke-dasharray="6 4" rx="6"/>
+<polyline points="1112.5,170.2 1112.5,155.0" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="1115.6,171.8 1115.6,153.4" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="1115.6,155.4 1127.8,155.4 1127.8,152.4" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="1115.6,169.7 1127.8,169.7 1127.8,172.7" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="1120.0,162.6 1127.8,162.6 1127.8,155.4" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="1120.0,162.6 1116.0,160.6 1116.0,164.6 1120.0,162.6" fill="#7a1f1f" stroke="#7a1f1f" stroke-width="1.5"/>
+<circle cx="1120.8" cy="162.6" r="12.0" fill="none" stroke="#7a1f1f" stroke-width="1.2"/>
+<line x1="1097.3" y1="162.6" x2="1112.5" y2="162.6" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="1127.8" y1="142.2" x2="1127.8" y2="152.4" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="1127.8" y1="182.9" x2="1127.8" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
+<text x="1136.0" y="160.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">Q1</text>
+<text x="1136.0" y="170.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">dual PMOS</text>
+<line x1="1097.3" y1="162.6" x2="1087.1" y2="162.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="1084.7" y="164.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal">Q1_G</text>
+<line x1="1127.8" y1="142.2" x2="1127.8" y2="132.1" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="1129.6" y="129.7" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 1129.6 129.7)">Q1_S</text>
+<line x1="1127.8" y1="182.9" x2="1127.8" y2="193.0" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="1129.6" y="195.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 1129.6 195.4)">VBAT_IN</text>
+<polyline points="1244.6,170.2 1244.6,155.0" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="1247.6,171.8 1247.6,153.4" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="1247.6,155.4 1259.8,155.4 1259.8,152.4" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="1247.6,169.7 1259.8,169.7 1259.8,172.7" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="1252.1,162.6 1259.8,162.6 1259.8,155.4" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="1252.1,162.6 1248.1,160.6 1248.1,164.6 1252.1,162.6" fill="#7a1f1f" stroke="#7a1f1f" stroke-width="1.5"/>
+<circle cx="1252.9" cy="162.6" r="12.0" fill="none" stroke="#7a1f1f" stroke-width="1.2"/>
+<line x1="1229.4" y1="162.6" x2="1244.6" y2="162.6" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="1259.8" y1="142.2" x2="1259.8" y2="152.4" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="1259.8" y1="182.9" x2="1259.8" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
+<text x="1268.1" y="160.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">Q1</text>
+<text x="1268.1" y="170.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">dual PMOS</text>
+<line x1="1229.4" y1="162.6" x2="1219.2" y2="162.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="1216.8" y="164.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal">Q1_G</text>
+<line x1="1259.8" y1="142.2" x2="1259.8" y2="132.1" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="1261.6" y="129.7" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 1261.6 129.7)">Q1_S</text>
+<line x1="1259.8" y1="182.9" x2="1259.8" y2="193.0" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="1255.8" y="193.0" width="8.0" height="38.2" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="1261.6" y="198.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 1261.6 198.6)">CHG_BAT</text>
+<rect x="1326.9" y="152.4" width="8.1" height="20.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="1331.0" y1="147.3" x2="1331.0" y2="152.4" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="1331.0" y1="177.8" x2="1331.0" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
+<text x="1340.1" y="160.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">R15</text>
+<text x="1340.1" y="170.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">10M</text>
+<line x1="1331.0" y1="147.3" x2="1331.0" y2="137.2" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="1332.8" y="134.8" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 1332.8 134.8)">Q1_S</text>
+<line x1="1331.0" y1="177.8" x2="1331.0" y2="188.0" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="1332.8" y="190.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 1332.8 190.4)">Q1_G</text>
+<text x="61.0" y="309.0" font-size="8.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Discharge path: ideal-diode OR into VSYS</text>
+<text x="61.0" y="450.7" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="italic">CE tied to VOUT = always-on reverse current blocking (SLVSEZ8A 8.3.2). ST unused -&gt; GND.</text>
+<rect x="50.8" y="291.9" width="483.0" height="165.5" fill="none" stroke="#c9c2b0" stroke-dasharray="6 4" rx="6"/>
+<rect x="111.8" y="345.4" width="61.0" height="40.6" fill="#fff6d5" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="101.6" y1="355.6" x2="111.8" y2="355.6" stroke="#a0262a" stroke-width="1.3"/>
+<text x="114.2" y="357.4" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">VIN</text>
+<text x="106.7" y="354.0" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">1</text>
+<line x1="101.6" y1="365.8" x2="111.8" y2="365.8" stroke="#a0262a" stroke-width="1.3"/>
+<text x="114.2" y="367.6" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">/CE</text>
+<text x="106.7" y="364.2" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">3</text>
+<line x1="101.6" y1="375.9" x2="111.8" y2="375.9" stroke="#a0262a" stroke-width="1.3"/>
+<text x="114.2" y="377.7" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">NC</text>
+<text x="106.7" y="374.3" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">4</text>
+<line x1="182.9" y1="355.6" x2="172.7" y2="355.6" stroke="#a0262a" stroke-width="1.3"/>
+<text x="170.3" y="357.4" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#333" font-weight="normal" font-style="normal">VOUT</text>
+<text x="177.8" y="354.0" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">6</text>
+<line x1="182.9" y1="365.8" x2="172.7" y2="365.8" stroke="#a0262a" stroke-width="1.3"/>
+<text x="170.3" y="367.6" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#333" font-weight="normal" font-style="normal">/ST</text>
+<text x="177.8" y="364.2" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">5</text>
+<line x1="142.2" y1="396.2" x2="142.2" y2="386.1" stroke="#a0262a" stroke-width="1.3"/>
+<text x="143.8" y="383.7" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal" transform="rotate(-90 143.8 383.7)">GND</text>
+<text x="140.6" y="391.2" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#a0262a" font-weight="normal" font-style="normal">2</text>
+<text x="111.8" y="330.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">U6</text>
+<text x="111.8" y="340.4" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">LM66100DCK</text>
+<line x1="101.6" y1="355.6" x2="91.4" y2="355.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="89.0" y="357.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal">VBAT_IN</text>
+<line x1="101.6" y1="365.8" x2="91.4" y2="365.8" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="89.0" y="367.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal">U6_CE</text>
+<path d="M98.4,372.7 L104.8,379.1 M98.4,379.1 L104.8,372.7" stroke="#1f4fbf" stroke-width="1.5"/>
+<line x1="182.9" y1="355.6" x2="193.0" y2="355.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="193.0" y="351.6" width="25.6" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="198.6" y="357.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#5a2ca0" font-weight="normal" font-style="normal">VSYS</text>
+<line x1="182.9" y1="365.8" x2="193.0" y2="365.8" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="193.0" y="361.8" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="198.6" y="367.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#5a2ca0" font-weight="normal" font-style="normal">GND</text>
+<line x1="142.2" y1="396.2" x2="142.2" y2="406.4" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="138.2" y="406.4" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="144.0" y="412.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 144.0 412.0)">GND</text>
+<rect x="249.9" y="365.8" width="8.1" height="20.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="254.0" y1="360.7" x2="254.0" y2="365.8" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="254.0" y1="391.2" x2="254.0" y2="386.1" stroke="#a0262a" stroke-width="1.3"/>
+<text x="263.1" y="373.4" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">R16</text>
+<text x="263.1" y="383.5" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">1k</text>
+<line x1="254.0" y1="360.7" x2="254.0" y2="350.5" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="255.8" y="348.1" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 255.8 348.1)">U6_CE</text>
+<line x1="254.0" y1="391.2" x2="254.0" y2="401.3" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="250.0" y="401.3" width="8.0" height="25.6" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="255.8" y="406.9" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 255.8 406.9)">VSYS</text>
+<rect x="355.6" y="345.4" width="61.0" height="40.6" fill="#fff6d5" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="345.4" y1="355.6" x2="355.6" y2="355.6" stroke="#a0262a" stroke-width="1.3"/>
+<text x="358.0" y="357.4" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">VIN</text>
+<text x="350.5" y="354.0" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">1</text>
+<line x1="345.4" y1="365.8" x2="355.6" y2="365.8" stroke="#a0262a" stroke-width="1.3"/>
+<text x="358.0" y="367.6" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">/CE</text>
+<text x="350.5" y="364.2" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">3</text>
+<line x1="345.4" y1="375.9" x2="355.6" y2="375.9" stroke="#a0262a" stroke-width="1.3"/>
+<text x="358.0" y="377.7" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">NC</text>
+<text x="350.5" y="374.3" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">4</text>
+<line x1="426.7" y1="355.6" x2="416.6" y2="355.6" stroke="#a0262a" stroke-width="1.3"/>
+<text x="414.2" y="357.4" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#333" font-weight="normal" font-style="normal">VOUT</text>
+<text x="421.6" y="354.0" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">6</text>
+<line x1="426.7" y1="365.8" x2="416.6" y2="365.8" stroke="#a0262a" stroke-width="1.3"/>
+<text x="414.2" y="367.6" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#333" font-weight="normal" font-style="normal">/ST</text>
+<text x="421.6" y="364.2" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">5</text>
+<line x1="386.1" y1="396.2" x2="386.1" y2="386.1" stroke="#a0262a" stroke-width="1.3"/>
+<text x="387.7" y="383.7" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal" transform="rotate(-90 387.7 383.7)">GND</text>
+<text x="384.5" y="391.2" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#a0262a" font-weight="normal" font-style="normal">2</text>
+<text x="355.6" y="330.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">U7</text>
+<text x="355.6" y="340.4" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">LM66100DCK</text>
+<line x1="345.4" y1="355.6" x2="335.3" y2="355.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="297.1" y="351.6" width="38.2" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="329.7" y="357.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">CHG_SYS</text>
+<line x1="345.4" y1="365.8" x2="335.3" y2="365.8" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="309.7" y="361.8" width="25.6" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="329.7" y="367.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">VSYS</text>
+<path d="M342.2,372.7 L348.6,379.1 M342.2,379.1 L348.6,372.7" stroke="#1f4fbf" stroke-width="1.5"/>
+<line x1="426.7" y1="355.6" x2="436.9" y2="355.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="436.9" y="351.6" width="25.6" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="442.5" y="357.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#5a2ca0" font-weight="normal" font-style="normal">VSYS</text>
+<line x1="426.7" y1="365.8" x2="436.9" y2="365.8" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="436.9" y="361.8" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="442.5" y="367.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#5a2ca0" font-weight="normal" font-style="normal">GND</text>
+<line x1="386.1" y1="396.2" x2="386.1" y2="406.4" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="382.1" y="406.4" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="387.9" y="412.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 387.9 412.0)">GND</text>
+<polyline points="489.7,372.9 506.0,372.9" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="489.7,379.0 506.0,379.0" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="497.8" y1="360.7" x2="497.8" y2="372.9" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="497.8" y1="391.2" x2="497.8" y2="379.0" stroke="#a0262a" stroke-width="1.3"/>
+<text x="511.0" y="373.4" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">C6</text>
+<text x="511.0" y="383.5" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">10u</text>
+<line x1="497.8" y1="360.7" x2="497.8" y2="350.5" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="493.8" y="324.9" width="8.0" height="25.6" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="499.6" y="344.9" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 499.6 344.9)">VSYS</text>
+<line x1="497.8" y1="391.2" x2="497.8" y2="401.3" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="493.8" y="401.3" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="499.6" y="406.9" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 499.6 406.9)">GND</text>
+<text x="574.4" y="309.0" font-size="8.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Switched battery-voltage divider</text>
+<text x="574.4" y="486.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="italic">High-side switched: ADC never sees VBAT. Ratio 0.333; settle 170 ms.</text>
+<rect x="564.3" y="291.9" width="639.6" height="201.0" fill="none" stroke="#c9c2b0" stroke-dasharray="6 4" rx="6"/>
+<polyline points="624.8,393.7 624.8,378.5" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="627.9,395.3 627.9,376.9" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="627.9,379.0 640.1,379.0 640.1,375.9" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="627.9,393.2 640.1,393.2 640.1,396.2" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="632.3,386.1 640.1,386.1 640.1,379.0" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="632.3,386.1 628.3,384.1 628.3,388.1 632.3,386.1" fill="#7a1f1f" stroke="#7a1f1f" stroke-width="1.5"/>
+<circle cx="633.1" cy="386.1" r="12.0" fill="none" stroke="#7a1f1f" stroke-width="1.2"/>
+<line x1="609.6" y1="386.1" x2="624.8" y2="386.1" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="640.1" y1="365.8" x2="640.1" y2="375.9" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="640.1" y1="406.4" x2="640.1" y2="396.2" stroke="#a0262a" stroke-width="1.3"/>
+<text x="648.3" y="383.5" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">Q4</text>
+<text x="648.3" y="393.7" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">PMOS small-signal</text>
+<line x1="609.6" y1="386.1" x2="599.4" y2="386.1" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="597.0" y="387.9" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal">Q4_G</text>
+<line x1="640.1" y1="365.8" x2="640.1" y2="355.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="641.9" y="353.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 641.9 353.2)">VBAT_IN</text>
+<line x1="640.1" y1="406.4" x2="640.1" y2="416.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="641.9" y="419.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 641.9 419.0)">VDIV_TOP</text>
+<rect x="737.6" y="355.6" width="8.1" height="20.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="741.7" y1="350.5" x2="741.7" y2="355.6" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="741.7" y1="381.0" x2="741.7" y2="375.9" stroke="#a0262a" stroke-width="1.3"/>
+<text x="750.8" y="363.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">R17</text>
+<text x="750.8" y="373.4" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">10M</text>
+<line x1="741.7" y1="350.5" x2="741.7" y2="340.4" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="743.5" y="338.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 743.5 338.0)">Q4_G</text>
+<line x1="741.7" y1="381.0" x2="741.7" y2="391.2" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="743.5" y="393.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 743.5 393.6)">VBAT_IN</text>
+<polyline points="868.7,383.5 868.7,368.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="871.7,385.1 871.7,366.7" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="871.7,368.8 883.9,368.8 883.9,365.8" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="871.7,383.0 883.9,383.0 883.9,386.1" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="876.2,375.9 883.9,375.9 883.9,383.0" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="872.2,375.9 876.2,373.9 876.2,377.9 872.2,375.9" fill="#7a1f1f" stroke="#7a1f1f" stroke-width="1.5"/>
+<circle cx="877.0" cy="375.9" r="12.0" fill="none" stroke="#7a1f1f" stroke-width="1.2"/>
+<line x1="853.4" y1="375.9" x2="868.7" y2="375.9" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="883.9" y1="355.6" x2="883.9" y2="365.8" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="883.9" y1="396.2" x2="883.9" y2="386.1" stroke="#a0262a" stroke-width="1.3"/>
+<text x="892.2" y="373.4" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">Q5</text>
+<text x="892.2" y="383.5" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">NMOS small-signal</text>
+<line x1="853.4" y1="375.9" x2="843.3" y2="375.9" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="784.1" y="371.9" width="59.2" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="837.7" y="377.7" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">BAT_SENSE_EN</text>
+<line x1="883.9" y1="355.6" x2="883.9" y2="345.4" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="885.7" y="343.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 885.7 343.0)">Q4_G</text>
+<line x1="883.9" y1="396.2" x2="883.9" y2="406.4" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="879.9" y="406.4" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="885.7" y="412.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 885.7 412.0)">GND</text>
+<rect x="981.5" y="406.4" width="8.1" height="20.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="985.5" y1="401.3" x2="985.5" y2="406.4" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="985.5" y1="431.8" x2="985.5" y2="426.7" stroke="#a0262a" stroke-width="1.3"/>
+<text x="994.7" y="414.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">R18</text>
+<text x="994.7" y="424.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">1M</text>
+<line x1="985.5" y1="401.3" x2="985.5" y2="391.2" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="981.5" y="332.0" width="8.0" height="59.2" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="987.3" y="385.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 987.3 385.6)">BAT_SENSE_EN</text>
+<line x1="985.5" y1="431.8" x2="985.5" y2="442.0" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="981.5" y="442.0" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="987.3" y="447.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 987.3 447.6)">GND</text>
+<rect x="1032.3" y="375.9" width="8.1" height="20.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="1036.3" y1="370.8" x2="1036.3" y2="375.9" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="1036.3" y1="401.3" x2="1036.3" y2="396.2" stroke="#a0262a" stroke-width="1.3"/>
+<text x="1045.5" y="383.5" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">R19</text>
+<text x="1045.5" y="393.7" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">1M 1%</text>
+<line x1="1036.3" y1="370.8" x2="1036.3" y2="360.7" stroke="#1f8a3a" stroke-width="1.6"/>
+<text x="1038.1" y="358.3" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 1038.1 358.3)">VDIV_TOP</text>
+<line x1="1036.3" y1="401.3" x2="1036.3" y2="411.5" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="1032.3" y="411.5" width="8.0" height="42.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="1038.1" y="417.1" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 1038.1 417.1)">VBAT_ADC</text>
+<rect x="1093.2" y="386.1" width="8.1" height="20.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="1097.3" y1="381.0" x2="1097.3" y2="386.1" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="1097.3" y1="411.5" x2="1097.3" y2="406.4" stroke="#a0262a" stroke-width="1.3"/>
+<text x="1106.4" y="393.7" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">R20</text>
+<text x="1106.4" y="403.9" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">499k 1%</text>
+<line x1="1097.3" y1="381.0" x2="1097.3" y2="370.8" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="1093.3" y="328.4" width="8.0" height="42.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="1099.1" y="365.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 1099.1 365.2)">VBAT_ADC</text>
+<line x1="1097.3" y1="411.5" x2="1097.3" y2="421.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="1093.3" y="421.6" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="1099.1" y="427.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 1099.1 427.2)">GND</text>
+<polyline points="1160.3,393.2 1176.5,393.2" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<polyline points="1160.3,399.3 1176.5,399.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="1168.4" y1="381.0" x2="1168.4" y2="393.2" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="1168.4" y1="411.5" x2="1168.4" y2="399.3" stroke="#a0262a" stroke-width="1.3"/>
+<text x="1181.6" y="393.7" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">C7</text>
+<text x="1181.6" y="403.9" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">100n</text>
+<line x1="1168.4" y1="381.0" x2="1168.4" y2="370.8" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="1164.4" y="328.4" width="8.0" height="42.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="1170.2" y="365.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 1170.2 365.2)">VBAT_ADC</text>
+<line x1="1168.4" y1="411.5" x2="1168.4" y2="421.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="1164.4" y="421.6" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="1170.2" y="427.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 1170.2 427.2)">GND</text>
+</svg>

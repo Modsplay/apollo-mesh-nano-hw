@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "apollo")(type "KiCad")(uri "${KIPRJMOD}/apollo.kicad_sym")(options "")(descr "Apollo Mesh Nano symbols"))
+)

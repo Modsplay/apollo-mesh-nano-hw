@@ -1,0 +1,14 @@
+# Build outputs
+firmware/meshcore-port/.build/
+firmware/test/.ble/
+firmware/test/test_battery
+firmware/test/test_ble_passkey
+__pycache__/
+*.pyc
+
+# KiCad local state
+*-backups/
+*.kicad_prl
+fp-info-cache
+~*.lck
+*.lck
