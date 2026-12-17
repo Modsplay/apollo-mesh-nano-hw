@@ -35,6 +35,14 @@ def run(cmd, **kw):
     return r
 
 
+def apply_patch(patch, cwd):
+    # Inside a git checkout (this repo), `git apply` would resolve paths against the outer repository and
+    # silently skip every file under the ignored .build/ folder. Stop it looking above cwd.
+    env = dict(os.environ, GIT_CEILING_DIRECTORIES=os.path.dirname(os.path.abspath(cwd)))
+    run(["git", "apply", "--verbose", "--directory=.", patch], cwd=cwd, env=env,
+        stdout=subprocess.DEVNULL)
+
+
 def get_meshcore(commit):
     if not os.path.isdir(os.path.join(CACHE, ".git")):
         os.makedirs(CACHE, exist_ok=True)
@@ -139,7 +147,7 @@ def main():
     tree = os.path.join(B, "meshcore")
     shutil.rmtree(tree, ignore_errors=True)
     shutil.copytree(src_mc, tree, ignore=shutil.ignore_patterns(".git", ".pio"))
-    run(["git", "apply", "--directory=.", os.path.join(HERE, "meshcore.patch")], cwd=tree)
+    apply_patch(os.path.join(HERE, "meshcore.patch"), tree)
     shutil.copytree(os.path.join(HERE, "src"), os.path.join(tree, "src"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(HERE, "variants"), os.path.join(tree, "variants"), dirs_exist_ok=True)
     var = os.path.join(tree, "variants", "apollo_mesh_nano")
@@ -154,6 +162,13 @@ def main():
     flags = flags_from(ini_get(secs, env, "build_flags"), tree)
     flags += ["-I" + os.path.join(tree, "src"), "-I" + os.path.join(tree, "lib", "ed25519"),
               "-include", os.path.join(var, "radiolib_apollo3.h")]
+    # Assert messages embed __FILE__: keep the builder's home folder and username out of the image.
+    # GCC checks the last-given map first, so general before specific.
+    home = os.path.expanduser("~")
+    flags += ["-fmacro-prefix-map=" + home + "=~",
+              "-fmacro-prefix-map=" + os.path.join(home, ".arduino15") + "=arduino15",
+              "-fmacro-prefix-map=" + os.path.join(home, "Arduino") + "=Arduino",
+              "-fmacro-prefix-map=" + B + "=build"]
     sources = select_sources(ini_get(secs, env, "build_src_filter"), os.path.join(tree, "src"))
     # libraries PlatformIO would compile from file:// lib_deps and lib/ (arduino-cli only compiles sketch + registry libs)
     # Adafruit_LittleFS wrapper only: the core's mbed-os archive already links littlefs v1.7 (lfs_*), the same
@@ -197,11 +212,11 @@ def main():
                  f" arduino-cli lib install ArduinoBLE@{ARDUINOBLE_VERSION}")
     ble = os.path.join(libs, "ArduinoBLE")
     shutil.copytree(ble_src, ble)
-    run(["git", "apply", "--directory=.", os.path.join(HERE, "arduinoble-passkey.patch")], cwd=ble)
+    apply_patch(os.path.join(HERE, "arduinoble-passkey.patch"), ble)
 
     fl = " ".join(f if " " not in f else f"'{f}'" for f in flags)
     out = os.path.join(B, "out", a.env)
-    cmd = ["arduino-cli", "compile", "--fqbn", FQBN, "--output-dir", out, "--libraries", libs,
+    cmd = ["arduino-cli", "compile", "--clean", "--fqbn", FQBN, "--output-dir", out, "--libraries", libs,
            "--build-property", "compiler.cxx.extra_flags=" + fl,
            "--build-property", "compiler.c.extra_flags=" + fl, sk]
     if a.port:

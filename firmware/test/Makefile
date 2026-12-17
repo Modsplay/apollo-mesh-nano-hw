@@ -17,7 +17,8 @@ test_battery: test_battery.cpp ../common/battery.h
 $(BLE_DIR)/stamp: $(BLE_PATCH)
 	rm -rf $(BLE_DIR) && mkdir -p $(BLE_DIR)
 	cp -r $(ARDUINOBLE) $(BLE_DIR)/ArduinoBLE
-	cd $(BLE_DIR)/ArduinoBLE && git apply --directory=. $(abspath $(BLE_PATCH))
+	# GIT_CEILING_DIRECTORIES: don't let git apply resolve paths against this repo (it would skip ignored .ble/)
+	cd $(BLE_DIR)/ArduinoBLE && GIT_CEILING_DIRECTORIES=$(abspath $(BLE_DIR)) git apply --directory=. $(abspath $(BLE_PATCH))
 	cp $(BLE_DIR)/ArduinoBLE/src/utility/btct.cpp $(BLE_DIR)/ArduinoBLE/src/utility/btct.h \
 	   $(BLE_DIR)/ArduinoBLE/src/utility/PasskeyEntry.cpp $(BLE_DIR)/ArduinoBLE/src/utility/PasskeyEntry.h $(BLE_DIR)/
 	touch $@
