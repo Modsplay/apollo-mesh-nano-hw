@@ -100,3 +100,10 @@ apollo-mesh-nano/
 3. Read `docs/open-issues.md` before touching the schematic.
 4. To order boards: review the routing in KiCad (RF first, see `hardware/rev-a/floorplan.md`), then upload
    `hardware/rev-a/fab/apollo-mesh-nano-gerbers.zip` as a 4-layer, 0.8 mm, 1 oz board.
+
+## License
+
+MIT (see `LICENSE`) for everything in this repository: the board design, scripts, firmware and docs. The two
+patch files apply to other projects and stay under those projects' licenses when applied:
+- `firmware/meshcore-port/meshcore.patch` patches MeshCore (MIT).
+- `firmware/meshcore-port/arduinoble-passkey.patch` patches ArduinoBLE (LGPL-2.1).
