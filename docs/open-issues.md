@@ -43,8 +43,9 @@
 - ✱ Redraw the AE2 keepout from Johanson's 2450AT18A100 layout drawing (the current 4 × 7 mm is a placeholder).
 - KiCad 10.0.9 checks are clean on the routed board: ERC 0; DRC 0 violations (warnings included), 0 unconnected,
   0 schematic parity.
-- ✱ Review the autorouted RF chains before ordering. Then set the GCPW width and gap, and add via fences and edge
-  stitching vias. The SKY13351's input stub is necked to 0.12 mm for 1.2 mm at its 0.35 mm-pitch pins; at
+- ✱ Review the autorouted RF chains before ordering, and add via fences and edge stitching vias. RF tracks are
+  0.2 mm with a 0.2 mm gap (50 Ω GCPW on the placeholder stackup); the order asks the fab to adjust the width
+  under impedance control (`hardware/rev-a/ORDERING.md`). The SKY13351's input stub is necked to 0.12 mm for 1.2 mm at its 0.35 mm-pitch pins; at
   915 MHz that's electrically tiny, but check it on the VNA.
 - Order the board with **1 oz inner copper**: In2 carries some power tracks (sized for it), on top of the 3V3 pour.
 - The routing is a first pass made to pass DRC, not hand-optimised (about 270 vias). Tidy it in KiCad if you like:

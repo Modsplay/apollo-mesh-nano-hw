@@ -58,6 +58,9 @@ HOLE_CL = 0.25                # hole to foreign copper (board rule file)
 HOLE_HOLE = 0.25
 CLEAR = {"Default": 0.15, "Power": 0.15, "RF": 0.2}
 WIDTHS = {"Default": [0.15, 0.12, 0.1], "Power": [0.3, 0.2, 0.15, 0.12], "RF": [0.3, 0.2, 0.15, 0.12]}
+# RF tracks are routed at up to 0.3 mm (the path search keeps that much room), then written at most
+# RF_TRACK wide: 50-ohm GCPW on the placeholder stackup (tools/gcpw.py). Narrowing only adds clearance.
+RF_TRACK = 0.2
 VIA = (0.45, 0.2)             # diameter, drill (the Power class's 0.6/0.3 is not needed on this board)
 PLANES = {"GND"}              # net carried by the solid In1 plane: its pads fan out to a via.
                               # 3V3 is routed as a net; the In2 3V3 pour (cut by In2 tracks) only adds copper.
@@ -864,6 +867,10 @@ def split_tees(conns):
 
 def write(routes, path):
     routes = {n: split_tees(cs) for n, cs in routes.items()}
+    for n, cs in routes.items():
+        if netclass(n) == "RF":
+            for c in cs:
+                c["width"] = min(c["width"], RF_TRACK)
     txt = open(path).read()
     netnum = {m.group(2): int(m.group(1)) for m in re.finditer(r'^\(net (\d+) "((?:[^"\\]|\\.)*)"\)', txt, re.M)}
     txt = txt.replace('(rev "A-place1")', '(rev "A-route1")').replace("Placement only: not routed.", "Routed by gen/route.py.")

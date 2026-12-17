@@ -3,7 +3,7 @@
 <rect x="40.0" y="40.0" width="1600.0" height="1108.0" fill="none" stroke="#999" stroke-width="1.5"/>
 <text x="60.0" y="72.0" font-size="13.2" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="bold" font-style="normal">Apollo Mesh Nano Rev A - User I/O, SWD/UART debug, expansion port</text>
 <text x="61.0" y="103.4" font-size="8.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Button, reset, LED</text>
-<rect x="50.8" y="86.4" width="495.0" height="167.6" fill="none" stroke="#c9c2b0" stroke-dasharray="6 4" rx="6"/>
+<rect x="50.8" y="86.4" width="486.6" height="167.6" fill="none" stroke="#c9c2b0" stroke-dasharray="6 4" rx="6"/>
 <circle cx="134.1" cy="142.2" r="2.0" fill="none" stroke="#7a1f1f" stroke-width="1.2"/>
 <circle cx="150.4" cy="142.2" r="2.0" fill="none" stroke="#7a1f1f" stroke-width="1.2"/>
 <polyline points="135.8,141.0 149.8,135.8" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
@@ -62,87 +62,87 @@
 <line x1="457.2" y1="147.3" x2="457.2" y2="158.5" stroke="#a0262a" stroke-width="1.3"/>
 <line x1="457.2" y1="177.8" x2="457.2" y2="166.6" stroke="#a0262a" stroke-width="1.3"/>
 <text x="472.7" y="160.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">D2</text>
-<text x="472.7" y="170.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">LED low-current</text>
+<text x="472.7" y="170.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">LTST-C191KGKT</text>
 <line x1="457.2" y1="147.3" x2="457.2" y2="137.2" stroke="#1f8a3a" stroke-width="1.6"/>
 <text x="459.0" y="134.8" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 459.0 134.8)">LED_A</text>
 <line x1="457.2" y1="177.8" x2="457.2" y2="188.0" stroke="#1f8a3a" stroke-width="1.6"/>
 <rect x="453.2" y="188.0" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
 <text x="459.0" y="193.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 459.0 193.6)">GND</text>
-<text x="586.5" y="103.4" font-size="8.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Debug: SWD (Tag-Connect) + UART pads</text>
-<text x="586.5" y="240.1" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="italic">UART0 (GP39/GP40) is the RAK AT/FW-update port.</text>
-<rect x="576.3" y="86.4" width="335.3" height="160.4" fill="none" stroke="#c9c2b0" stroke-dasharray="6 4" rx="6"/>
-<rect x="640.1" y="142.2" width="61.0" height="71.1" fill="#fff6d5" stroke="#7a1f1f" stroke-width="1.5"/>
-<line x1="629.9" y1="152.4" x2="640.1" y2="152.4" stroke="#a0262a" stroke-width="1.3"/>
-<text x="642.5" y="154.2" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">VCC</text>
-<text x="635.0" y="150.8" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">1</text>
-<line x1="629.9" y1="162.6" x2="640.1" y2="162.6" stroke="#a0262a" stroke-width="1.3"/>
-<text x="642.5" y="164.4" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">SWDIO</text>
-<text x="635.0" y="161.0" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">2</text>
-<line x1="629.9" y1="172.7" x2="640.1" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
-<text x="642.5" y="174.5" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">/RESET</text>
-<text x="635.0" y="171.1" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">3</text>
-<line x1="629.9" y1="182.9" x2="640.1" y2="182.9" stroke="#a0262a" stroke-width="1.3"/>
-<text x="642.5" y="184.7" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">SWCLK</text>
-<text x="635.0" y="181.3" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">4</text>
-<line x1="629.9" y1="193.0" x2="640.1" y2="193.0" stroke="#a0262a" stroke-width="1.3"/>
-<text x="642.5" y="194.8" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">GND</text>
-<text x="635.0" y="191.4" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">5</text>
-<line x1="629.9" y1="203.2" x2="640.1" y2="203.2" stroke="#a0262a" stroke-width="1.3"/>
-<text x="642.5" y="205.0" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">SWO</text>
-<text x="635.0" y="201.6" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">6</text>
-<text x="640.1" y="127.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">J4</text>
-<text x="640.1" y="137.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">TC2030-NL</text>
-<line x1="629.9" y1="152.4" x2="619.8" y2="152.4" stroke="#1f8a3a" stroke-width="1.6"/>
-<rect x="598.4" y="148.4" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
-<text x="614.2" y="154.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">3V3</text>
-<line x1="629.9" y1="162.6" x2="619.8" y2="162.6" stroke="#1f8a3a" stroke-width="1.6"/>
-<rect x="590.0" y="158.6" width="29.8" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
-<text x="614.2" y="164.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">SWDIO</text>
-<line x1="629.9" y1="172.7" x2="619.8" y2="172.7" stroke="#1f8a3a" stroke-width="1.6"/>
-<rect x="594.2" y="168.7" width="25.6" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
-<text x="614.2" y="174.5" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">NRST</text>
-<line x1="629.9" y1="182.9" x2="619.8" y2="182.9" stroke="#1f8a3a" stroke-width="1.6"/>
-<rect x="590.0" y="178.9" width="29.8" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
-<text x="614.2" y="184.7" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">SWCLK</text>
-<line x1="629.9" y1="193.0" x2="619.8" y2="193.0" stroke="#1f8a3a" stroke-width="1.6"/>
-<rect x="598.4" y="189.0" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
-<text x="614.2" y="194.8" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">GND</text>
-<line x1="629.9" y1="203.2" x2="619.8" y2="203.2" stroke="#1f8a3a" stroke-width="1.6"/>
-<rect x="598.4" y="199.2" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
-<text x="614.2" y="205.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">SWO</text>
-<rect x="727.5" y="152.4" width="8.1" height="20.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
-<line x1="731.5" y1="147.3" x2="731.5" y2="152.4" stroke="#a0262a" stroke-width="1.3"/>
-<line x1="731.5" y1="177.8" x2="731.5" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
-<text x="740.7" y="160.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">R29</text>
-<text x="740.7" y="170.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">100k (DNP)</text>
-<path d="M727.5,172.7 L735.6,152.4 M727.5,152.4 L735.6,172.7" stroke="#d33" stroke-width="1.2" opacity="0.7"/>
-<line x1="731.5" y1="147.3" x2="731.5" y2="137.2" stroke="#1f8a3a" stroke-width="1.6"/>
-<rect x="727.5" y="115.8" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
-<text x="733.3" y="131.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 733.3 131.6)">SWO</text>
-<line x1="731.5" y1="177.8" x2="731.5" y2="188.0" stroke="#1f8a3a" stroke-width="1.6"/>
-<rect x="727.5" y="188.0" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
-<text x="733.3" y="193.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 733.3 193.6)">GND</text>
-<rect x="863.6" y="142.2" width="40.6" height="40.6" fill="#fff6d5" stroke="#7a1f1f" stroke-width="1.5"/>
-<line x1="853.4" y1="152.4" x2="863.6" y2="152.4" stroke="#a0262a" stroke-width="1.3"/>
-<text x="866.0" y="154.2" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">TX</text>
-<text x="858.5" y="150.8" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">1</text>
-<line x1="853.4" y1="162.6" x2="863.6" y2="162.6" stroke="#a0262a" stroke-width="1.3"/>
-<text x="866.0" y="164.4" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">RX</text>
-<text x="858.5" y="161.0" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">2</text>
-<line x1="853.4" y1="172.7" x2="863.6" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
-<text x="866.0" y="174.5" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">GND</text>
-<text x="858.5" y="171.1" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">3</text>
-<text x="863.6" y="127.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">J5</text>
-<text x="863.6" y="137.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">UART pads</text>
-<line x1="853.4" y1="152.4" x2="843.3" y2="152.4" stroke="#1f8a3a" stroke-width="1.6"/>
-<rect x="809.3" y="148.4" width="34.0" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
-<text x="837.7" y="154.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">DBG_TX</text>
-<line x1="853.4" y1="162.6" x2="843.3" y2="162.6" stroke="#1f8a3a" stroke-width="1.6"/>
-<rect x="809.3" y="158.6" width="34.0" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
-<text x="837.7" y="164.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">DBG_RX</text>
-<line x1="853.4" y1="172.7" x2="843.3" y2="172.7" stroke="#1f8a3a" stroke-width="1.6"/>
-<rect x="821.9" y="168.7" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
-<text x="837.7" y="174.5" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">GND</text>
+<text x="578.1" y="103.4" font-size="8.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Debug: SWD (Tag-Connect) + UART pads</text>
+<text x="578.1" y="240.1" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="italic">UART0 (GP39/GP40) is the RAK AT/FW-update port.</text>
+<rect x="567.9" y="86.4" width="335.3" height="160.4" fill="none" stroke="#c9c2b0" stroke-dasharray="6 4" rx="6"/>
+<rect x="629.9" y="142.2" width="61.0" height="71.1" fill="#fff6d5" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="619.8" y1="152.4" x2="629.9" y2="152.4" stroke="#a0262a" stroke-width="1.3"/>
+<text x="632.3" y="154.2" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">VCC</text>
+<text x="624.8" y="150.8" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">1</text>
+<line x1="619.8" y1="162.6" x2="629.9" y2="162.6" stroke="#a0262a" stroke-width="1.3"/>
+<text x="632.3" y="164.4" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">SWDIO</text>
+<text x="624.8" y="161.0" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">2</text>
+<line x1="619.8" y1="172.7" x2="629.9" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
+<text x="632.3" y="174.5" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">/RESET</text>
+<text x="624.8" y="171.1" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">3</text>
+<line x1="619.8" y1="182.9" x2="629.9" y2="182.9" stroke="#a0262a" stroke-width="1.3"/>
+<text x="632.3" y="184.7" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">SWCLK</text>
+<text x="624.8" y="181.3" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">4</text>
+<line x1="619.8" y1="193.0" x2="629.9" y2="193.0" stroke="#a0262a" stroke-width="1.3"/>
+<text x="632.3" y="194.8" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">GND</text>
+<text x="624.8" y="191.4" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">5</text>
+<line x1="619.8" y1="203.2" x2="629.9" y2="203.2" stroke="#a0262a" stroke-width="1.3"/>
+<text x="632.3" y="205.0" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">SWO</text>
+<text x="624.8" y="201.6" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">6</text>
+<text x="629.9" y="127.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">J4</text>
+<text x="629.9" y="137.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">TC2030-NL</text>
+<line x1="619.8" y1="152.4" x2="609.6" y2="152.4" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="588.2" y="148.4" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="604.0" y="154.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">3V3</text>
+<line x1="619.8" y1="162.6" x2="609.6" y2="162.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="579.8" y="158.6" width="29.8" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="604.0" y="164.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">SWDIO</text>
+<line x1="619.8" y1="172.7" x2="609.6" y2="172.7" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="584.0" y="168.7" width="25.6" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="604.0" y="174.5" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">NRST</text>
+<line x1="619.8" y1="182.9" x2="609.6" y2="182.9" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="579.8" y="178.9" width="29.8" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="604.0" y="184.7" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">SWCLK</text>
+<line x1="619.8" y1="193.0" x2="609.6" y2="193.0" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="588.2" y="189.0" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="604.0" y="194.8" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">GND</text>
+<line x1="619.8" y1="203.2" x2="609.6" y2="203.2" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="588.2" y="199.2" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="604.0" y="205.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">SWO</text>
+<rect x="717.3" y="152.4" width="8.1" height="20.3" fill="none" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="721.4" y1="147.3" x2="721.4" y2="152.4" stroke="#a0262a" stroke-width="1.3"/>
+<line x1="721.4" y1="177.8" x2="721.4" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
+<text x="730.5" y="160.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">R29</text>
+<text x="730.5" y="170.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">100k (DNP)</text>
+<path d="M717.3,172.7 L725.4,152.4 M717.3,152.4 L725.4,172.7" stroke="#d33" stroke-width="1.2" opacity="0.7"/>
+<line x1="721.4" y1="147.3" x2="721.4" y2="137.2" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="717.4" y="115.8" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="723.2" y="131.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 723.2 131.6)">SWO</text>
+<line x1="721.4" y1="177.8" x2="721.4" y2="188.0" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="717.4" y="188.0" width="8.0" height="21.4" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="723.2" y="193.6" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal" transform="rotate(-90 723.2 193.6)">GND</text>
+<rect x="853.4" y="142.2" width="40.6" height="40.6" fill="#fff6d5" stroke="#7a1f1f" stroke-width="1.5"/>
+<line x1="843.3" y1="152.4" x2="853.4" y2="152.4" stroke="#a0262a" stroke-width="1.3"/>
+<text x="855.8" y="154.2" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">TX</text>
+<text x="848.4" y="150.8" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">1</text>
+<line x1="843.3" y1="162.6" x2="853.4" y2="162.6" stroke="#a0262a" stroke-width="1.3"/>
+<text x="855.8" y="164.4" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">RX</text>
+<text x="848.4" y="161.0" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">2</text>
+<line x1="843.3" y1="172.7" x2="853.4" y2="172.7" stroke="#a0262a" stroke-width="1.3"/>
+<text x="855.8" y="174.5" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">GND</text>
+<text x="848.4" y="171.1" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">3</text>
+<text x="853.4" y="127.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">J5</text>
+<text x="853.4" y="137.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">UART pads</text>
+<line x1="843.3" y1="152.4" x2="833.1" y2="152.4" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="799.1" y="148.4" width="34.0" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="827.5" y="154.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">DBG_TX</text>
+<line x1="843.3" y1="162.6" x2="833.1" y2="162.6" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="799.1" y="158.6" width="34.0" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="827.5" y="164.4" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">DBG_RX</text>
+<line x1="843.3" y1="172.7" x2="833.1" y2="172.7" stroke="#1f8a3a" stroke-width="1.6"/>
+<rect x="811.7" y="168.7" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
+<text x="827.5" y="174.5" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">GND</text>
 <text x="61.0" y="281.2" font-size="8.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Expansion port (DIP 5 = hard power enable)</text>
 <text x="61.0" y="451.4" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="italic">ON has a 750k smart pull-down; DIP5 open = port unpowered. Pull-ups on switched rail; 1k series limits UART backfeed.</text>
 <rect x="50.8" y="264.2" width="802.6" height="193.9" fill="none" stroke="#c9c2b0" stroke-dasharray="6 4" rx="6"/>

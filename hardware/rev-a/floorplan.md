@@ -75,16 +75,16 @@ connector than the JST-PH horizontal.
 
   Board minimums: 0.1 mm track and clearance, 0.4 / 0.2 mm vias.
 - The 0.8 mm stackup in the board file is a **placeholder**: 0.1 mm prepreg, 0.44 mm core, 1 oz copper on all
-  four layers. 1 oz inner copper matters: In2 carries some power tracks. Get the fab's real stackup, then
-  compute the 50 Ω GCPW width for the RF class.
+  four layers. 1 oz inner copper matters: In2 carries some power tracks. The RF class is 0.2 mm track with a
+  0.2 mm gap, which is 50 Ω GCPW on this stackup (`tools/gcpw.py`). The order asks the fab to adjust it to its real stackup.
 - The battery pouch behind the board must stay out of both antenna keepouts, so it should overhang the USB end.
 
 ## Routing
 
 Done by `kicad/gen/route.py` (method and numbers in `kicad/README.md`). KiCad DRC is clean, warnings included.
 What a person should still review in KiCad, in order:
-1. **RF**: the feed → π → SKY13351 → DC block → pin 12 chain, and pin 33 → π → AE2. These are 0.3 mm tracks on
-   L1 over L2. After the fab stackup is known, set the GCPW width and gap, and add via fences to L2 along them.
+1. **RF**: the feed → π → SKY13351 → DC block → pin 12 chain, and pin 33 → π → AE2. These are 0.2 mm tracks on
+   L1 over L2 (50 Ω GCPW, fab-adjusted under impedance control). Add via fences to L2 along them.
 2. **Regulator loop** (U3, L1, CIN, COUT): it's on L1 and short, but tighten it by hand if you can.
 3. **Stitching**: add GND vias around the board edge and next to the RF chains.
 

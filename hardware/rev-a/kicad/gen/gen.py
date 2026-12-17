@@ -66,8 +66,9 @@ def _nc(name, clearance, track, via_d=0.45, via_drill=0.2):
             "track_width": track, "via_diameter": via_d, "via_drill": via_drill, "wire_width": 6}
 
 
-# RF track width is a PLACEHOLDER: recompute 50-ohm GCPW from the fab's real stackup (L1-L2 dielectric).
-NETCLASSES = [_nc("Default", 0.15, 0.15), _nc("Power", 0.15, 0.4, 0.6, 0.3), _nc("RF", 0.2, 0.3)]
+# RF: 50-ohm GCPW on the placeholder stackup in pcb.py (0.1 mm L1-L2, er 4.4): width 0.2, gap 0.2
+# (python3 tools/gcpw.py). The fab adjusts the width to its real stackup under impedance control.
+NETCLASSES = [_nc("Default", 0.15, 0.15), _nc("Power", 0.15, 0.4, 0.6, 0.3), _nc("RF", 0.2, 0.2)]
 NETCLASS_PATTERNS = (
     [{"netclass": "Power", "pattern": p} for p in
      ("VBUS", "VSYS", "CHG_SYS", "CHG_BAT", "3V3", "*VBAT_IN", "*BAT_CONN", "*LX1", "*LX2", "*3V3_REG", "*Q1_S", "GND")]

@@ -1,0 +1,51 @@
+Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package / Footprint,Type,Your Instructions / Notes
+1,AE2,1,Johanson Technology,2450AT18A100E,2.45 GHz chip antenna 1206,Johanson_2450AT18x100,SMD,
+2,C1,1,Any,,"Capacitor MLCC 4.7uF 25 V X5R +/-10% or better, 0805 (2012 metric)",C_0805_2012Metric,SMD,USB VBUS input
+3,"C2,C4,C6",3,Any,,"Capacitor MLCC 10uF 16 V X5R +/-10% or better, 0805 (2012 metric)",C_0805_2012Metric,SMD,
+4,"C3,C24",2,Any,,"Capacitor MLCC 1uF 16 V X5R +/-10% or better, 0603 (1608 metric)",C_0603_1608Metric,SMD,
+5,C5,1,Any,,"Capacitor MLCC 1nF 50 V X7R +/-10% or better, 0603 (1608 metric)",C_0603_1608Metric,SMD,
+6,C7,1,Any,,"Capacitor MLCC 100nF 16 V X7R +/-10% or better, 0603 (1608 metric)",C_0603_1608Metric,SMD,
+7,"C8,C11",2,Any,,"Capacitor MLCC 10uF 10 V X5R +/-10% or better, 0603 (1608 metric)",C_0603_1608Metric,SMD,
+8,C9,1,Any,,"Capacitor MLCC 22uF 6.3 V X5R +/-10% or better, 0603 (1608 metric)",C_0603_1608Metric,SMD,
+9,C10,1,Any,,"Capacitor MLCC 100uF 6.3 V X5R +/-10% or better, 1206 (3216 metric)",C_1206_3216Metric,SMD,Ceramic MLCC (not tantalum/electrolytic): low leakage
+10,"C12,C13,C23",3,Any,,"Capacitor MLCC 100nF 16 V X7R +/-10% or better, 0402 (1005 metric)",C_0402_1005Metric,SMD,
+11,"C14,C15",2,Any,,"Capacitor MLCC 33pF 50 V C0G/NP0 +/-10% or better, 0402 (1005 metric)",C_0402_1005Metric,SMD,
+12,"C16,C17,C20",3,Any,,"Capacitor MLCC 100pF 50 V C0G/NP0 +/-10% or better, 0402 (1005 metric)",C_0402_1005Metric,SMD,RF DC block: C0G only (e.g. Murata GRM1555C1H101JA01D)
+13,D1,1,onsemi,ESD5Z5.0T1G,"TVS 5 V unidirectional, SOD-523",D_SOD-523,SMD,Cathode (band) to pad 1 = VBUS
+14,D2,1,Lite-On,LTST-C191KGKT,LED green 0603,LED_0603_1608Metric,SMD,Cathode to pad 1
+15,D3,1,Texas Instruments,ESD601DPYR,"ESD diode bidirectional 0.3 pF, 0402 (X1SON-2)",D_0402_1005Metric,SMD,RF line: do not substitute a higher-capacitance part
+16,DIP1,1,Nidec Components,CHS-06TB,"DIP switch 6-position, 1.27 mm pitch, SMT gull-wing, tape",SW_DIP_SPSTx06_Slide_Copal_CHS-06B_W7.62mm_P1.27mm,SMD,CHS-06B (tube) also fits
+17,J1,1,JST,S3B-PH-SM4-TB(LF)(SN),PH 2.0 mm 3-pin SMT right-angle header,JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal,SMD,
+18,J2,1,GCT,USB4105-GF-A,"USB-C receptacle, 16-pin USB 2.0, SMT with through-hole shell pegs",USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,SMD,
+19,J3,1,Hirose,U.FL-R-SMT-1(10),"U.FL coaxial receptacle, SMT",U.FL_Hirose_U.FL-R-SMT-1_Vertical,SMD,
+20,J6,1,JST,SM06B-SRSS-TB(LF)(SN),SH 1.0 mm 6-pin SMT right-angle header,JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal,SMD,
+21,L1,1,Murata,DFE252012F-2R2M=P2,"Inductor 2.2 uH 1008 (2520), metal alloy",L_1008_2520Metric,SMD,
+22,Q1,1,onsemi,NTJD4152PT1G,"Dual P-MOSFET -20 V 0.88 A, SC-88/SOT-363",SOT-363_SC-70-6,SMD,
+23,Q2,1,onsemi,NTJD4001NT1G,"Dual N-MOSFET 30 V 250 mA, VGS(th) 1.5 V max, SC-88/SOT-363",SOT-363_SC-70-6,SMD,
+24,Q4,1,Diodes Inc.,DMG2305UX-7,"P-MOSFET -20 V, VGS(th) -0.9 V max, SOT-23",SOT-23,SMD,
+25,Q5,1,Nexperia,"2N7002,215","N-MOSFET 60 V 300 mA, SOT-23",SOT-23,SMD,Any 2N7002 in SOT-23 (G-S-D pinout) is fine
+26,"R1,R2",2,Any,,"Resistor 5.1kohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+27,"R3,R12,R18,R24,R27",5,Any,,"Resistor 1Mohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+28,"R4,R10,R11",3,Any,,"Resistor 10kohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+29,"R5,R14,R15,R17",4,Any,,"Resistor 10Mohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+30,R6,1,Any,,"Resistor 18kohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+31,R7,1,Any,,"Resistor 3.6kohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+32,R8,1,Any,,"Resistor 3.0kohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+33,R9,1,Any,,"Resistor 2.0kohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+34,R13,1,Any,,"Resistor 1.5Mohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+35,"R16,R32,R33",3,Any,,"Resistor 1kohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+36,R19,1,Any,,"Resistor 1Mohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+37,R20,1,Any,,"Resistor 499kohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+38,R21,1,Any,,"Resistor 36.5kohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+39,"R22,R23",2,Any,,"Resistor 0 ohm jumper, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+40,"R25,R26",2,Any,,"Resistor 0 ohm jumper, 0402 (1005 metric), thick film",R_0402_1005Metric,SMD,RF path (0402): keep 0 ohm until the antenna is tuned
+41,"R28,R30,R31",3,Any,,"Resistor 4.7kohm 1% 1/10 W, 0603 (1608 metric), thick film",R_0603_1608Metric,SMD,
+42,SW1,1,Omron,B3U-3000P,"Tactile switch, side-actuated, SMT 3x2.5 mm",SW_SPST_B3U-3000P,SMD,
+43,SW2,1,Omron,B3U-1000P,"Tactile switch, top-actuated, SMT 3x2.5 mm",SW_SPST_B3U-1000P,SMD,
+44,U1,1,RAKwireless,RAK11720-9-SM-NI,"RAK11720 module, Apollo3 Blue + SX1262, 900 MHz (US915), NO IPEX (RF on pads)",RAK11720_NoIPEX_15.5x15mm_P1.0mm,SMD,CONSIGNED or buy from RAKwireless store (PID 306048). Must be the -NI (no IPEX) variant.
+45,U2,1,Texas Instruments,BQ25185DLHR,"1 A linear Li-ion charger with power path, WSON-10 2x2",Texas_DLH0010A_WSON-10-1EP_2.2x2mm_P0.4mm_EP0.9x1.5mm,SMD,
+46,U3,1,Texas Instruments,TPS63900DSKR,"Buck-boost converter 75 nA Iq, WSON-10 2.5x2.5",WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm,SMD,
+47,U4,1,Skyworks,SKY13351-378LF,"SPDT RF switch 0.02-3 GHz, MLPD-6 1x1 mm",Skyworks_MLPD-6_1x1mm_P0.35mm,SMD,
+48,U5,1,Texas Instruments,TPS22916CYFPR,"Load switch 5.5 V 2 A with output discharge, DSBGA-4 (YFP)",Texas_YFP0004_DSBGA-4_0.78x0.78mm_Layout2x2_P0.4mm,SMD,"C version (with QOD), not CN"
+49,"U6,U7",2,Texas Instruments,LM66100DCKR,"Ideal diode 5.5 V 1.5 A, SC-70-6",SOT-363_SC-70-6,SMD,
+50,U8,1,Texas Instruments,SN74LVC1G04DCKR,"Single inverter, SC-70-5 (DCK)",SOT-353_SC-70-5,SMD,

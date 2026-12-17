@@ -1,24 +1,24 @@
 Ref,Qty,Part,Description,Package,Est. unit cost USD,Status,Notes
 # Planning BOM with prices. The schematic-derived BOM is kicad/bom-generated.csv (refs/values/footprints).,,,,,,,
-U1,1,RAK11720 (RF-pad variant),Apollo3 Blue + SX1262 module,15.5x15x2.6 mm LGA,15.00,footprint drawn,Order the RF-pad variant (no MHF4); custom fp from RAK land pattern
+U1,1,"RAKwireless RAK11720-9-SM-NI (900 MHz, no IPEX)",Apollo3 Blue + SX1262 module,15.5x15x2.6 mm LGA,15.00,chosen,Order the RF-pad variant (no MHF4); custom fp from RAK land pattern
 U2,1,TI BQ25185,1A linear charger with power path,WSON-10 DLH 2x2 mm,1.25,datasheet checked,VSET 18k=4.2V 3.6k=3.6V open=disabled; ISET 300/R; CE active-low
 U3,1,TI TPS63900,75 nA Iq buck-boost 1.8-5.5 V in,WSON-10 DSK 2.5x2.5 mm,1.50,datasheet checked,CFG1 36.5k CFG2 0R = 3.3V; >400 mA at VIN>=2.0V; L 2.2uH
 U4,1,Skyworks SKY13351-378LF,SPDT RF switch for LoRa antenna select,MLPD-6 1x1 mm,0.50,datasheet checked,P0.5dB +30 dBm @2.7V ctrl; IL 0.35 dB; ICC 5 uA typ; all RF ports DC-blocked (100 pF)
 U5,1,TI TPS22916CYFP,Expansion-port load switch,DSBGA-4 YFP,0.30,datasheet checked,A1 VOUT A2 VIN B1 GND B2 ON; VIH 1 V
 U6-U7,2,TI LM66100DCK,Ideal diodes for VBAT and CHG_SYS into VSYS,SC-70-6,0.35,datasheet checked,CE tied to VOUT (RCB mode); VIN to -6 V
-U8,1,74LVC1G04,Inverter for RF switch V2,SC-70-5,0.08,candidate,
-Q1,1,Dual P-FET low-Vth (part TBD),Back-to-back charge-path disconnect,SOT-363,0.15,candidate,Low Rds(on) at Vgs = -2.8 V (LiFePO4 low end)
-Q2,1,Dual N-FET logic-level (part TBD),MODE_CHG gate driver + TS fault,SOT-363,0.06,candidate,Vgs(th) max <= 1.2 V; plain 2N7002 (up to 2.5 V) is NOT acceptable
-Q4,1,P-FET small signal,Battery divider high-side switch,SOT-23/SOT-723,0.05,candidate,
-Q5,1,N-FET small signal,Battery divider switch driver,SOT-723,0.04,candidate,
-D1,1,TVS 5V,VBUS ESD/surge,SOD-523,0.05,candidate,
-D2,1,LED low-current,Status LED,0603,0.03,candidate,
-D3,1,Low-cap ESD diode,U.FL ESD,0201/0402,0.08,candidate,RF-rated <0.3 pF
+U8,1,TI SN74LVC1G04DCKR,Inverter for RF switch V2,SC-70-5,0.08,chosen,
+Q1,1,onsemi NTJD4152PT1G,Back-to-back charge-path disconnect,SOT-363,0.15,datasheet checked,RDS(on) 500 mOhm max at VGS -2.5 V; pinout 1 S1 2 G1 3 D2 4 S2 5 G2 6 D1 (checked)
+Q2,1,onsemi NTJD4001NT1G,MODE_CHG gate driver + TS fault,SOT-363,0.06,datasheet checked,"VGS(th) 0.8-1.5 V; drives uA gate/CE loads, fully on at VBAT >= 2.5 V"
+Q4,1,Diodes DMG2305UX-7,Battery divider high-side switch,SOT-23/SOT-723,0.05,chosen,VGS(th) -0.9 V max: fully on across the battery range
+Q5,1,"Nexperia 2N7002,215",Battery divider switch driver,SOT-723,0.04,chosen,
+D1,1,onsemi ESD5Z5.0T1G,VBUS ESD/surge,SOD-523,0.05,chosen,
+D2,1,Lite-On LTST-C191KGKT,Status LED,0603,0.03,chosen,
+D3,1,TI ESD601DPYR,U.FL ESD,0201/0402,0.08,chosen,"Bidirectional 0.3 pF typ, 18 V standoff, 0402 (X1SON-2)"
 DIP1,1,Nidec Copal CHS-06B (6-pos 1.27 mm SMD DIP),Config switches,SMD 7.62 mm row,0.65,footprint chosen,CHS-06A (flush) also fits the same land pattern
 SW1,1,Omron B3U-3000P,User button (side-actuated),SMD 3x2.5 mm,0.35,footprint chosen,Side push faces enclosure edge
 SW2,1,Omron B3U-1000P,Reset (top-actuated; pinhole access),SMD 3x2.5 mm,0.30,footprint chosen,
 J1,1,JST-PH 3-pin SMD (S3B-PH-SM4-TB),Battery input + NTC,SMD RA,0.25,candidate,Pin 3 NTC via JP3 (open)
-J2,1,USB-C 16-pin power+USB2,Charging/power,SMD,0.40,candidate,Needs 5.1k on CC1/CC2
+J2,1,GCT USB4105-GF-A,Charging/power,SMD,0.40,chosen,Needs 5.1k on CC1/CC2
 J3,1,U.FL / IPEX MHF1,External LoRa antenna,SMD,0.40,candidate,
 J4,1,Tag-Connect TC2030-NL footprint,SWD,pads,0.00,candidate,
 J5,1,Test pads 3x D1.0 mm P1.5,Debug UART (TX/RX/GND),pads,0.00,footprint drawn,

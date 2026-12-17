@@ -26,6 +26,7 @@ python3 gen/pcb.py              # board: outline, stackup, placement, planes, ke
 python3 gen/check_pcb.py        # independent check of the board against the schematic
 python3 gen/route.py            # routes every net into the board (about 4 minutes)
 python3 gen/fab.py              # ../fab/: Gerbers + drill (zipped), pick-and-place, BOM, STEP
+python3 gen/pcbway.py           # ../fab/pcbway/: assembler BOM (MPNs, gen/parts.py) + centroid file
 ```
 
 `route.py` and `fab.py` need KiCad installed (they run in its Python, through the Flatpak, and use `gcc` from
@@ -74,7 +75,8 @@ KiCad has no autorouter of its own, and Freerouting couldn't run here, so the bo
 - It reads the exact pad shapes, holes and keepouts from KiCad (pcbnew). Clearances are measured on
   signed-distance fields, so they hold exactly at every grid point (50 µm grid).
 - Order:
-  - The RF nets go first, on F.Cu only, over the solid In1 ground.
+  - The RF nets go first, on F.Cu only, over the solid In1 ground. They're routed with room for 0.3 mm and
+    written at 0.2 mm, the 50 Ω GCPW width on the placeholder stackup (`tools/gcpw.py`).
   - Every GND pad then gets a via to the In1 plane.
   - Everything else is routed by negotiated congestion (PathFinder): nets may share space at a rising
     price until none overlap. A final pass re-routes anything left with exact rules and rip-up.
@@ -98,8 +100,10 @@ Review it in KiCad before ordering. It's a first routing, made to pass DRC, not 
 
 `apollo-mesh-nano-gerbers.zip` contains Gerber X2 files for the 4 copper layers and the mask, paste, silk
 and outline layers, plus separate PTH/NPTH Excellon drill files. Upload it as is. Also in `../fab/`: the
-pick-and-place file (`-pos.csv`, both sides), the fitted-parts BOM (`-bom.csv`) and a STEP model. Order
-it as 4 layers, 0.8 mm, **1 oz inner and outer copper**, ENIG.
+pick-and-place file (`-pos.csv`, both sides), the fitted-parts BOM (`-bom.csv`) and a STEP model.
+`../fab/pcbway/` has the turnkey-assembly versions: a BOM with a manufacturer part number or a full passive
+specification on every line (from `gen/parts.py`), and a centroid file in mm from the board's lower-left
+corner. How to order, with every option to tick, is in `../ORDERING.md`.
 
 Validated with KiCad 10.0.9 (ERC, DRC with schematic parity and refilled zones), see above. The files are written in KiCad 8
 format, so KiCad 8, 9 and 10 can all open them. Notes from that first KiCad pass, all handled in the generator:

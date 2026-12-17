@@ -84,6 +84,7 @@ apollo-mesh-nano/
 - [x] PCB routing, first pass (`kicad/gen/route.py`; review RF and stitching by hand, see `floorplan.md`)
 - [x] ERC / DRC on the routed board (KiCad 10.0.9: 0 ERC violations; DRC 0 violations, 0 unconnected, 0 parity)
 - [x] Fabrication outputs (`hardware/rev-a/fab/`: Gerbers + drill zip, pick-and-place, BOM, STEP)
+- [x] Order-ready for turnkey assembly: part numbers on every BOM line, PCBWay BOM + centroid files, `hardware/rev-a/ORDERING.md`
 - [x] Firmware host checks: battery-logic unit tests, BLE PIN-pairing test, pin map vs. schematic (`firmware/README.md`)
 - [x] Compile for the Apollo3: bring-up sketch (155 KB) and MeshCore board class (against MeshCore main); see `firmware/README.md`
 - [ ] Manufacture 5 prototypes
@@ -98,8 +99,9 @@ apollo-mesh-nano/
 1. Buy a **RAK11721** breakout and run `firmware/bringup/lora_ping` against a second node.
 2. Run `python3 tools/power_budget.py` to see the runtime tables.
 3. Read `docs/open-issues.md` before touching the schematic.
-4. To order boards: review the routing in KiCad (RF first, see `hardware/rev-a/floorplan.md`), then upload
-   `hardware/rev-a/fab/apollo-mesh-nano-gerbers.zip` as a 4-layer, 0.8 mm, 1 oz board.
+4. To order boards: review the routing in KiCad (RF first, see `hardware/rev-a/floorplan.md`), then follow
+   `hardware/rev-a/ORDERING.md`: Gerbers, a BOM with part numbers on every line, a centroid file, and every
+   PCB and assembly option to choose.
 
 ## License
 

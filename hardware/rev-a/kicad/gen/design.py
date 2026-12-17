@@ -73,12 +73,12 @@ SHEETS: list[Sheet] = []
 # ------------------------------------------------------------------ 1. USB-C + charger
 SHEETS.append(Sheet("Power In", "power_in.kicad_sch", "USB-C input and BQ25185 charger", [
     Block("USB-C (power only, sink)", [
-        Part("J2", "USB_C_16P", "USB-C 16P", "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+        Part("J2", "USB_C_16P", "USB4105-GF-A", "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
              {"A4": "VBUS", "A9": "VBUS", "B4": "VBUS", "B9": "VBUS", "A5": "CC1", "B5": "CC2",
               "A6": "NC", "B6": "NC", "A7": "NC", "B7": "NC", "A8": "NC", "B8": "NC",
               "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "SH": "GND"}),
         R("5.1k", "CC1", "GND"), R("5.1k", "CC2", "GND"),
-        Part("D1", "D_TVS", "5V TVS", "Diode_SMD:D_SOD-523", {"1": "VBUS", "2": "GND"}),
+        Part("D1", "D_TVS", "ESD5Z5.0T1G", "Diode_SMD:D_SOD-523", {"1": "VBUS", "2": "GND"}),
         C("4.7u", "VBUS", fp=C0805),
     ], note="CC 5.1k pull-downs = UFP sink. D+/D- unused: Apollo3 has no USB."),
     Block("BQ25185 linear charger + power path", [
@@ -116,12 +116,12 @@ SHEETS.append(Sheet("Battery", "battery.kicad_sch", "Universal battery input, ch
     Block("Charge-path enable (DIP 3) - fail-safe: OPEN = no charging", [
         DIP(3, "VBAT_IN", "MODE_CHG"),
         R("10M", "MODE_CHG", "GND"), C("1n", "MODE_CHG"),
-        Part("Q2", "NMOS_Dual", "dual NMOS, Vth<1.2V", SOT363, {"2": "MODE_CHG", "6": "Q1_G", "1": "GND"}, unit=1),
-        Part("Q2", "NMOS_Dual", "dual NMOS, Vth<1.2V", SOT363, {"5": "MODE_CHG", "3": "CHG_CE", "4": "GND"}, unit=2),
-    ], note="Q2A switches Q1 on. Q2B pulls BQ25185 CE low (charge enable). Both off when DIP3 open."),
+        Part("Q2", "NMOS_Dual", "NTJD4001N", SOT363, {"2": "MODE_CHG", "6": "Q1_G", "1": "GND"}, unit=1),
+        Part("Q2", "NMOS_Dual", "NTJD4001N", SOT363, {"5": "MODE_CHG", "3": "CHG_CE", "4": "GND"}, unit=2),
+    ], note="Q2A switches Q1 on. Q2B pulls BQ25185 CE low (charge enable). Both off when DIP3 open. Q2 loads are uA, so VGS(th) <= 1.5 V is fine at VBAT >= 2.5 V."),
     Block("Charge-path disconnect (back-to-back PMOS)", [
-        Part("Q1", "PMOS_Dual", "dual PMOS", SOT363, {"6": "VBAT_IN", "1": "Q1_S", "2": "Q1_G"}, unit=1),
-        Part("Q1", "PMOS_Dual", "dual PMOS", SOT363, {"3": "CHG_BAT", "4": "Q1_S", "5": "Q1_G"}, unit=2),
+        Part("Q1", "PMOS_Dual", "NTJD4152P", SOT363, {"6": "VBAT_IN", "1": "Q1_S", "2": "Q1_G"}, unit=1),
+        Part("Q1", "PMOS_Dual", "NTJD4152P", SOT363, {"3": "CHG_BAT", "4": "Q1_S", "5": "Q1_G"}, unit=2),
         R("10M", "Q1_S", "Q1_G"),
     ], note="Common-source pair: body diodes oppose, so OFF blocks both directions."),
     Block("Discharge path: ideal-diode OR into VSYS", [
@@ -133,9 +133,9 @@ SHEETS.append(Sheet("Battery", "battery.kicad_sch", "Universal battery input, ch
         C("10u", "VSYS", fp=C0805),
     ], note="CE tied to VOUT = always-on reverse current blocking (SLVSEZ8A 8.3.2). ST unused -> GND."),
     Block("Switched battery-voltage divider", [
-        Part("Q4", "PMOS", "PMOS small-signal", SOT23, {"2": "VBAT_IN", "1": "Q4_G", "3": "VDIV_TOP"}),
+        Part("Q4", "PMOS", "DMG2305UX", SOT23, {"2": "VBAT_IN", "1": "Q4_G", "3": "VDIV_TOP"}),
         R("10M", "Q4_G", "VBAT_IN"),
-        Part("Q5", "NMOS", "NMOS small-signal", SOT23, {"3": "Q4_G", "1": "BAT_SENSE_EN", "2": "GND"}),
+        Part("Q5", "NMOS", "2N7002", SOT23, {"3": "Q4_G", "1": "BAT_SENSE_EN", "2": "GND"}),
         R("1M", "BAT_SENSE_EN", "GND"),
         R("1M 1%", "VDIV_TOP", "VBAT_ADC"), R("499k 1%", "VBAT_ADC", "GND"), C("100n", "VBAT_ADC"),
     ], note="High-side switched: ADC never sees VBAT. Ratio 0.333; settle 170 ms."),
@@ -160,7 +160,7 @@ SHEETS.append(Sheet("Regulator", "regulator.kicad_sch", "TPS63900 buck-boost, 3.
 # ------------------------------------------------------------------ 4. MCU + RF
 SHEETS.append(Sheet("MCU RF", "mcu_rf.kicad_sch", "RAK11720 (Apollo3 Blue + SX1262), LoRa and BLE RF", [
     Block("RAK11720 module (no-IPEX / RF-pad variant)", [
-        Part("U1", "RAK11720", "RAK11720 (no IPEX)", f"{APOLLO}:RAK11720_NoIPEX_15.5x15mm_P1.0mm",
+        Part("U1", "RAK11720", "RAK11720-9-SM-NI", f"{APOLLO}:RAK11720_NoIPEX_15.5x15mm_P1.0mm",
              {"1": "EXP_RX_MCU", "2": "EXP_TX_MCU", "3": "VBAT_ADC", "4": "DBG_TX", "5": "DBG_RX",
               "6": "BTN_USER", "7": "SWDIO", "8": "SWCLK", "9": "I2C_SCL", "10": "I2C_SDA", "11": "GND",
               "12": "RF_LORA", "13": "NC", "14": "NC", "15": "NC", "16": "NC", "17": "GND",
@@ -171,7 +171,7 @@ SHEETS.append(Sheet("MCU RF", "mcu_rf.kicad_sch", "RAK11720 (Apollo3 Blue + SX12
     ], note="Internal: SX1262 NSS GP11, SCK GP8, MISO GP9, MOSI GP10, RST GP17, ANT_SW GP18, DIO1 GP15, BUSY GP16."),
     Block("LoRa antenna select (DIP 1): OFF = internal", [
         DIP(1, "3V3", "ANT_SEL"), R("1M", "ANT_SEL", "GND"),
-        Part("U8", "74LVC1G04", "74LVC1G04", SC70_5, {"5": "3V3", "2": "ANT_SEL", "1": "NC", "4": "ANT_SEL_N", "3": "GND"}),
+        Part("U8", "74LVC1G04", "SN74LVC1G04DCK", SC70_5, {"5": "3V3", "2": "ANT_SEL", "1": "NC", "4": "ANT_SEL_N", "3": "GND"}),
         C("100n", "3V3", fp=C0402),
         C("33p", "ANT_SEL", fp=C0402), C("33p", "ANT_SEL_N", fp=C0402),
     ], note="SKY13351: VCTL1=0/VCTL2=1 -> OUTPUT1 (internal); VCTL1=1/VCTL2=0 -> OUTPUT2 (U.FL)."),
@@ -185,7 +185,7 @@ SHEETS.append(Sheet("MCU RF", "mcu_rf.kicad_sch", "RAK11720 (Apollo3 Blue + SX12
         Part("AE1", "Antenna", "TI SWRA416 PCB antenna 868/915", ANT915, {"1": "LORA_FEED"}),
         C("100p", "SW_OUT2", "UFL_RF", fp=C0402),
         Part("J3", "Conn_UFL", "U.FL", "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical", {"1": "UFL_RF", "2": "GND"}),
-        Part("D3", "D", "ESD <0.3pF", "Diode_SMD:D_0402_1005Metric", {"1": "UFL_RF", "2": "GND"}),
+        Part("D3", "D", "ESD601DPY", "Diode_SMD:D_0402_1005Metric", {"1": "UFL_RF", "2": "GND"}),
     ], note="Pi network: series 0R + 2x DNP shunts, tune on VNA in enclosure. SKY13351 P0.5dB +30 dBm @2.7V ctrl."),
     Block("BLE RF path", [
         C("DNP", "RF_BLE", fp=C0402, dnp=True), R("0", "RF_BLE", "BLE_FEED", fp=R0402),
@@ -201,7 +201,7 @@ SHEETS.append(Sheet("IO", "io.kicad_sch", "User I/O, SWD/UART debug, expansion p
         R("1M", "BTN_USER", "3V3"),
         Part("SW2", "SW_Push", "RESET B3U-1000P", "Button_Switch_SMD:SW_SPST_B3U-1000P", {"1": "NRST", "2": "GND"}),
         R("4.7k", "LED", "LED_A"),
-        Part("D2", "LED", "LED low-current", "LED_SMD:LED_0603_1608Metric", {"2": "LED_A", "1": "GND"}),
+        Part("D2", "LED", "LTST-C191KGKT", "LED_SMD:LED_0603_1608Metric", {"2": "LED_A", "1": "GND"}),
     ]),
     Block("Debug: SWD (Tag-Connect) + UART pads", [
         Part("J4", "Conn_TC2030_SWD", "TC2030-NL", TC2030,

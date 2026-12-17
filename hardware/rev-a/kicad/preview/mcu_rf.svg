@@ -110,7 +110,7 @@
 <text x="246.5" y="316.8" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#333" font-weight="normal" font-style="normal">GND</text>
 <text x="254.0" y="313.4" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#a0262a" font-weight="normal" font-style="normal">18</text>
 <text x="137.2" y="127.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">U1</text>
-<text x="137.2" y="137.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">RAK11720 (no IPEX)</text>
+<text x="137.2" y="137.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">RAK11720-9-SM-NI</text>
 <line x1="127.0" y1="152.4" x2="116.8" y2="152.4" stroke="#1f8a3a" stroke-width="1.6"/>
 <rect x="66.0" y="148.4" width="50.8" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
 <text x="111.2" y="154.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">EXP_RX_MCU</text>
@@ -264,7 +264,7 @@
 <text x="763.6" y="180.5" font-size="4.8" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#333" font-weight="normal" font-style="normal" transform="rotate(-90 763.6 180.5)">GND</text>
 <text x="760.4" y="188.0" font-size="4.0" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#a0262a" font-weight="normal" font-style="normal">3</text>
 <text x="741.7" y="127.0" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">U8</text>
-<text x="741.7" y="137.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">74LVC1G04</text>
+<text x="741.7" y="137.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">SN74LVC1G04DCK</text>
 <line x1="731.5" y1="152.4" x2="721.4" y2="152.4" stroke="#1f8a3a" stroke-width="1.6"/>
 <rect x="700.0" y="148.4" width="21.4" height="8.0" fill="#f1ebfb" stroke="#5a2ca0" stroke-width="0.8" rx="3"/>
 <text x="715.8" y="154.2" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="end" fill="#5a2ca0" font-weight="normal" font-style="normal">3V3</text>
@@ -437,7 +437,7 @@
 <line x1="162.6" y1="604.5" x2="162.6" y2="615.7" stroke="#a0262a" stroke-width="1.3"/>
 <line x1="162.6" y1="635.0" x2="162.6" y2="623.8" stroke="#a0262a" stroke-width="1.3"/>
 <text x="172.7" y="617.2" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#111" font-weight="bold" font-style="normal">D3</text>
-<text x="172.7" y="627.4" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">ESD &lt;0.3pF</text>
+<text x="172.7" y="627.4" font-size="5.3" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">ESD601DPY</text>
 <line x1="162.6" y1="604.5" x2="162.6" y2="594.4" stroke="#1f8a3a" stroke-width="1.6"/>
 <text x="164.4" y="592.0" font-size="5.1" font-family="DejaVu Sans Mono, monospace" text-anchor="start" fill="#1b1b1b" font-weight="normal" font-style="normal" transform="rotate(-90 164.4 592.0)">UFL_RF</text>
 <line x1="162.6" y1="635.0" x2="162.6" y2="645.2" stroke="#1f8a3a" stroke-width="1.6"/>
